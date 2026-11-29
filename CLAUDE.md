@@ -187,6 +187,12 @@ question counts as covered more than once).
   the natural point where computed results (scores, statistics) can be cached indefinitely, since nothing that feeds
   them can change afterward.
 
+### Who uses the molshoop
+
+Molshoop users are the **hosts** of the game, not the candidates playing it. Hosts know the answers and who the Mol is, so
+spoilers are not a concern in the backoffice: never add spoiler warnings or hide data until the elimination is revealed.
+Candidates only ever see the public quiz UI.
+
 ### Terminology map (Dutch UI ↔ domain code)
 
 | UI/domain term (Dutch)       | Code                          |
@@ -435,3 +441,5 @@ When writing Dutch help content in `templates/molshoop/help/nl/`:
   `cache.stats` DB-backed pool, entries never expire) and `QuizStatisticsInvalidator` (Doctrine listener that clears a
   quiz's entries after any `Quiz`/`GivenAnswer`/`QuizCandidate` write). Bulk DQL writes bypass that listener, so call
   `QuizStatisticsCache::invalidate()` yourself afterwards (see `QuizController::clearQuiz()`).
+- `KrtekFixtures` is shared with the `test` group, so tests depend on its exact state. Demo data for local browsing (like
+  the Quiz 1 answer-to-candidate mappings and the played-out Quiz 1) goes in `DevFixtures` instead.
