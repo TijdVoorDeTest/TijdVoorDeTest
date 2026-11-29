@@ -29,6 +29,7 @@ All: Alle
 'Already have an account? Log in': 'Heb je al een account? Log in'
 'Answer Mapping': 'Antwoord-kandidaat koppeling'
 'Answer options': Antwoordopties
+'Answering candidate': 'Antwoordende kandidaat'
 'Answers per candidate': 'Antwoorden per kandidaat'
 'Are you sure you want to clear all the results? This will also delete all the eliminations.': 'Weet je zeker dat je de resultaten wilt leegmaken? Dit gooit ook alle eliminaties weg.'
 'Are you sure you want to delete this candidate? All their answers will be lost.': 'Weet je zeker dat je deze kandidaat wilt verwijderen? Alle gegeven antwoorden gaan dan verloren.'
@@ -175,6 +176,7 @@ Manage: Beheren
 Molehill: Molshoop
 'Most named': 'Meest genoemd'
 Name: Naam
+'Named candidate': 'Genoemde kandidaat'
 Never: Nooit
 New: Nieuw
 'New email address': 'Nieuw e-mailadres'
@@ -320,7 +322,6 @@ Theme: Thema
 'There are no enabled questions.': 'Er zijn geen ingeschakelde vragen.'
 'There is already an account with this email': 'Er is al een account met dit e-mailadres'
 'There is no active quiz': 'Er is geen test actief'
-'These statistics show how candidates answered, also before the elimination has been revealed.': 'Deze statistieken laten zien hoe kandidaten antwoordden, ook voordat het afvallen is onthuld.'
 'This deletes your account and every season you are the only owner of. Enter your password to confirm.': 'Dit verwijdert je account en alle seizoenen waarvan jij de enige eigenaar bent. Vul je wachtwoord in om te bevestigen.'
 'This invalidates the current season code. Anyone using the old code will no longer be able to join this season.': 'Hiermee wordt de huidige seizoenscode ongeldig. Iedereen die de oude code gebruikt, kan dit seizoen niet meer vinden.'
 'This link will expire in {count}.': 'Deze link verloopt over {count}.'

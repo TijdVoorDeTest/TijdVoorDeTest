@@ -71,6 +71,7 @@ final class DevFixtures extends Fixture implements FixtureGroupInterface, Depend
 
         $season->addOwner($owner);
 
+        $this->bindQuiz1AnswersToCandidates($quiz1);
         $this->fillInQuiz($manager, $quiz1);
 
         $quiz2->finalizedAt = new DateTimeImmutable();
@@ -98,10 +99,14 @@ final class DevFixtures extends Fixture implements FixtureGroupInterface, Depend
             $manager->persist($quizCandidate);
 
             $durationSeconds = random_int(120, 360);
+            // Claudia is the Krtek in Quiz 1, so she knows every right answer.
+            $isKrtek = 'Quiz 1' === $quiz->name && 'Claudia' === $candidate->name;
 
             foreach ($quiz->questions as $index => $question) {
                 $answers = $question->answers;
-                $randomAnswer = $answers->get(random_int(0, $answers->count() - 1));
+                $randomAnswer = $isKrtek
+                    ? $answers->findFirst(static fn (int $key, Answer $answer): bool => $answer->isRightAnswer)
+                    : $answers->get(random_int(0, $answers->count() - 1));
                 \assert($randomAnswer instanceof Answer);
 
                 $givenAnswer = new GivenAnswer($candidate, $quiz, $randomAnswer);
@@ -109,6 +114,55 @@ final class DevFixtures extends Fixture implements FixtureGroupInterface, Depend
 
                 $offsetSeconds = (int) round($durationSeconds * ($index + 1) / $questionCount);
                 $givenAnswerMetadata->setFieldValue($givenAnswer, 'created', $started->modify(\sprintf('+%d seconds', $offsetSeconds)));
+            }
+        }
+    }
+
+    /**
+     * Binds every Quiz 1 answer to candidates, each candidate exactly once per question. The man/woman question
+     * follows a guessed gender and "Wie is de Krtek?" maps options to their own name. All other questions spread the
+     * candidates randomly over the options, never onto an option carrying their own name (the Krtek can't have
+     * watched the video with themselves).
+     */
+    private function bindQuiz1AnswersToCandidates(Quiz $quiz): void
+    {
+        $men = ['Eelco', 'Gert-Jan', 'Jari', 'Remy', 'Robbert', 'Tom'];
+        $candidates = $quiz->season->candidates->toArray();
+
+        foreach ($quiz->questions as $question) {
+            $answers = $question->answers->toArray();
+
+            if ('Is de Krtek een man of een vrouw?' === $question->question) {
+                foreach ($candidates as $candidate) {
+                    $isMan = \in_array($candidate->name, $men, true);
+                    $answers[$isMan ? 1 : 0]->addCandidate($candidate);
+                }
+
+                continue;
+            }
+
+            if ('Wie is de Krtek?' === $question->question) {
+                foreach ($answers as $answer) {
+                    foreach ($candidates as $candidate) {
+                        if ($candidate->name === $answer->text) {
+                            $answer->addCandidate($candidate);
+                        }
+                    }
+                }
+
+                continue;
+            }
+
+            do {
+                shuffle($candidates);
+                $ownName = false;
+                foreach ($candidates as $i => $candidate) {
+                    $ownName = $ownName || $candidate->name === $answers[$i % \count($answers)]->text;
+                }
+            } while ($ownName);
+
+            foreach ($candidates as $i => $candidate) {
+                $answers[$i % \count($answers)]->addCandidate($candidate);
             }
         }
     }
