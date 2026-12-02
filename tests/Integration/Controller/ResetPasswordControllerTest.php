@@ -7,6 +7,7 @@ namespace Tvdt\Tests\Integration\Controller;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Mime\Email;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
 use Tvdt\Controller\ResetPasswordController;
@@ -49,6 +50,28 @@ final class ResetPasswordControllerTest extends AbstractControllerWebTestCase
         $this->client->submit($form);
 
         $this->assertResponseRedirects('/reset-password/check-email');
+    }
+
+    public function testUntrustedHostCannotRequestPasswordReset(): void
+    {
+        $this->client->request(Request::METHOD_POST, '/reset-password', server: ['HTTP_HOST' => 'localhost.evil.test']);
+
+        $this->assertResponseStatusCodeSame(400);
+        $this->assertEmailCount(0);
+    }
+
+    public function testForwardedHostDoesNotEndUpInResetLink(): void
+    {
+        $this->client->request(Request::METHOD_GET, '/reset-password');
+        $form = $this->client->getCrawler()->filter('form[name="reset_password_request_form"]')->form([
+            'reset_password_request_form[email]' => 'test@example.org',
+        ]);
+        $this->client->submit($form, serverParameters: ['HTTP_X_FORWARDED_HOST' => 'evil.test']);
+
+        $email = $this->getMailerMessage();
+        $this->assertInstanceOf(Email::class, $email);
+        $this->assertStringContainsString('://localhost/reset-password/reset/', (string) $email->getHtmlBody());
+        $this->assertStringNotContainsString('evil.test', (string) $email->getHtmlBody());
     }
 
     public function testCheckEmailPageLoads(): void

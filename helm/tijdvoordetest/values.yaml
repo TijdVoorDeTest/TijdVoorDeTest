@@ -26,6 +26,8 @@ app:
   port: 8080
   caddyGlobalOptions: ""
   # Required: public URL, used to generate absolute URLs outside of HTTP requests (e.g. emails sent from commands).
+  # Only requests for this host and the ingress hosts are accepted. To allow others, set
+  # extraEnv.SYMFONY_TRUSTED_HOSTS to a comma separated list of anchored regexes, e.g. "^quiz\\.example\\.com$".
   defaultUri: ""
   # Required: From address for emails.
   mailerSender: ""
