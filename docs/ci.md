@@ -7,7 +7,7 @@ runs, chosen by the trigger.
 |-------------------------|-------------------------------------------------------------------------------|-----------------------------------|
 | Pull request            | `changes`, `build`, `helm`, `quality`, `tests` (heavy ones can be skipped)     | Nothing                           |
 | Push to `main`          | Same as a PR, with no skipping, then `build-release`                          | `:<sha>` image, Helm chart, Sentry release (`acceptance`) |
-| Tag (`v1.2.3`)          | Only `build-release`                                                          | `:<tag>` image (retag), Helm chart, Sentry release (`production`) |
+| Tag (`v1.2.3`)          | Only `build-release`                                                          | `:<tag>` and `:latest` image (retag), Helm chart, Sentry release (`production`) |
 
 `workflow_dispatch` runs behave like a branch run on the chosen ref.
 
@@ -28,7 +28,7 @@ flowchart TD
         release{ref?}
         release -- main --> bake[build and push :sha<br/>write registry cache]
         release -- tag --> poll[poll for :sha image]
-        poll --> retag[retag :sha as :tag]
+        poll --> retag[retag :sha as :tag and :latest]
         bake --> chart[publish Helm chart]
         retag --> chart
         chart --> sentry[Sentry release]
@@ -68,7 +68,7 @@ A release is the commit main already built, so nothing is rebuilt:
 1. Push the commit to main and wait for CI to pass.
 2. Tag it. `build-release` polls (up to 20 minutes) for the `:<sha>` image. It only exists once main's
    `build-release` passed, so this doubles as the "CI passed on this commit" gate.
-3. `docker buildx imagetools create` retags `:<sha>` as `:<tag>`. Then the chart is published with the tag as version
+3. `docker buildx imagetools create` retags `:<sha>` as `:<tag>` and `:latest`. Then the chart is published with the tag as version
    and the Sentry release `production` is created.
 
 If the tag run fails with "not found after 20 minutes", the commit never finished on main. Fix that, then re-run.
