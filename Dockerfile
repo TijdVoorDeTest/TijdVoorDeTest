@@ -131,6 +131,7 @@ RUN <<-EOF
 	chmod +x bin/console
 	bin/console sass:build
 	bin/console asset-map:compile --no-debug --quiet --no-ansi
+	rm vendor/sensiolabs/typescript-bundle/src/Tools/watcher/watcher-{darwin,windows.exe}
 	chmod -R g=u var
 	sync
 EOF
