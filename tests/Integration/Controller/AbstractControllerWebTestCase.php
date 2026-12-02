@@ -18,7 +18,10 @@ abstract class AbstractControllerWebTestCase extends WebTestCase
 {
     protected KernelBrowser $client;
 
-    protected EntityManagerInterface $entityManager;
+    /** Resolved on every access: a request can leave the client with a new container and entity manager. */
+    protected EntityManagerInterface $entityManager {
+        get => self::getContainer()->get(EntityManagerInterface::class);
+    }
 
     protected function setUp(): void
     {
@@ -27,8 +30,6 @@ abstract class AbstractControllerWebTestCase extends WebTestCase
         // which would otherwise flip every anonymous request to English via set_locale_from_accept_language.
         // Tests that specifically exercise browser-language detection can override this per-request.
         $this->client->setServerParameter('HTTP_ACCEPT_LANGUAGE', 'nl');
-
-        $this->entityManager = self::getContainer()->get(EntityManagerInterface::class);
     }
 
     protected function tearDown(): void

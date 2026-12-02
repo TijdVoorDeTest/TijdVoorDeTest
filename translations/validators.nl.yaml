@@ -4,6 +4,7 @@
 'Please enter an email address': 'Vul een e-mailadres in'
 'Please enter your current password': 'Vul je huidige wachtwoord in'
 'Please enter your email': 'Voer je e-mailadres in'
+'The value {{ value }} is not valid.': 'De waarde {{ value }} is niet geldig.'
 'There is already an account with this email': 'Er is al een account met dit e-mailadres'
 'This is not your current password.': 'Dit is niet je huidige wachtwoord.'
 'This value should not be after week "{{ max }}".': 'Deze waarde mag niet na week "{{ max }}" liggen.'
