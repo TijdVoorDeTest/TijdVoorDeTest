@@ -14,6 +14,8 @@ image:
   # Defaults to the chart's appVersion, which is set for published charts. Required when installing from git.
   # Also used for SENTRY_RELEASE as "tijdvoordetest@<tag without leading v>".
   tag: ""
+  # "sha256:..." to pin the image. Published charts pin their own image as long as tag is empty.
+  digest: ""
 
 imagePullSecrets: []
 nameOverride: ""

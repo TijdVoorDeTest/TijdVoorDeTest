@@ -261,12 +261,17 @@ jobs:
       - name: Extract metadata
         id: meta
         run: |
-          REPO_LOWER=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          # Ref names are chosen by whoever pushes them, so read them from the environment, never through an expression.
+          REPO_LOWER="${GITHUB_REPOSITORY,,}"
           echo "build_time=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           echo "git_sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
           echo "git_commit_time=$(git log -1 --format=%cI)" >> "$GITHUB_OUTPUT"
-          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             TAG="${GITHUB_REF#refs/tags/}"
+            if [[ ! "$TAG" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "::error::Release tags must look like v1.2.3 or v1.2.3-rc.1"
+              exit 1
+            fi
             SENTRY_VERSION="tijdvoordetest@${TAG#[vV]}"
             {
               echo "tag=$TAG"
@@ -281,7 +286,7 @@ jobs:
             {
               echo "tag=$SHORT_SHA"
               echo "sentry_version=tijdvoordetest@$SHORT_SHA"
-              echo "chart_version=0.0.0-main.${{ github.run_number }}"
+              echo "chart_version=0.0.0-main.$GITHUB_RUN_NUMBER"
               echo "full_name=ghcr.io/${REPO_LOWER}:$SHORT_SHA"
             } >> "$GITHUB_OUTPUT"
           fi
@@ -335,8 +340,13 @@ jobs:
           TAG: ${{ steps.meta.outputs.tag }}
           CHART_VERSION: ${{ steps.meta.outputs.chart_version }}
           OWNER: ${{ github.repository_owner }}
+          IMAGE: ${{ steps.meta.outputs.full_name }}
         run: |
-          echo "$GITHUB_TOKEN" | helm registry login ghcr.io --username "${{ github.actor }}" --password-stdin
+          echo "$GITHUB_TOKEN" | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          # Pin the published chart to the exact image, tags in the registry can be moved.
+          DIGEST=$(docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifest}}' | jq -r .digest)
+          [[ "$DIGEST" == sha256:* ]]
+          printf 'annotations:\n  tvdt/image-digest: "%s"\n' "$DIGEST" >> helm/tijdvoordetest/Chart.yaml
           helm package helm/tijdvoordetest --version "$CHART_VERSION" --app-version "$TAG"
           helm push "tijdvoordetest-${CHART_VERSION}.tgz" "oci://ghcr.io/${OWNER,,}/charts"
 

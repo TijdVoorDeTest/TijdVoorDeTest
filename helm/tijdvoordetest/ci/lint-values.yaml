@@ -1,6 +1,7 @@
 # Values used by `helm lint`/`helm template` in CI, not for a real deployment.
 image:
   tag: v0.0.0-ci
+  digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
 app:
   defaultUri: https://chart-example.local
   mailerSender: noreply@example.com

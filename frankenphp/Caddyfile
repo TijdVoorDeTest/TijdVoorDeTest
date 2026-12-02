@@ -19,10 +19,12 @@
 {$SERVER_NAME:localhost} {
 	log {
 		{$CADDY_SERVER_LOG_OPTIONS}
-		# Redact the authorization query parameter that can be set by Mercure
+		# Redact credentials in URLs: the password reset token, the email verification
+		# signature and the authorization query parameter that can be set by Mercure
 		format filter {
-			request>uri query {
-				replace authorization REDACTED
+			request>uri multi_regexp {
+				regexp (/reset-password/reset/)[^?]+ ${1}REDACTED
+				regexp ([?&](?:authorization|signature|token)=)[^&]* ${1}REDACTED
 			}
 		}
 	}

@@ -214,7 +214,7 @@ final class SettingsController extends AbstractController
 
     /**
      * @param FormInterface<array{currentPassword: string, plainPassword: string}|null>|null $passwordForm
-     * @param FormInterface<array{email: string}|null>|null                                  $emailForm
+     * @param FormInterface<array{email: string, currentPassword: string}|null>|null         $emailForm
      */
     private function renderSettings(?FormInterface $passwordForm = null, ?FormInterface $emailForm = null): Response
     {

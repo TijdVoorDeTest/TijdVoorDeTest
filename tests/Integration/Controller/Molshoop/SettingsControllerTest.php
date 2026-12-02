@@ -146,6 +146,7 @@ final class SettingsControllerTest extends AbstractControllerWebTestCase
         $this->client->request(Request::METHOD_GET, '/molshoop/settings');
         $form = $this->client->getCrawler()->filter('form[action*="/molshoop/settings/email"]')->form([
             'change_email_form[email]' => 'new-address@example.org',
+            'change_email_form[currentPassword]' => TestFixtures::PASSWORD,
         ]);
         $this->client->submit($form);
 
@@ -162,11 +163,28 @@ final class SettingsControllerTest extends AbstractControllerWebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    public function testChangeEmailWithWrongPasswordIsRejected(): void
+    {
+        $this->client->request(Request::METHOD_GET, '/molshoop/settings');
+        $form = $this->client->getCrawler()->filter('form[action*="/molshoop/settings/email"]')->form([
+            'change_email_form[email]' => 'new-address@example.org',
+            'change_email_form[currentPassword]' => 'wrong-password',
+        ]);
+        $this->client->submit($form);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertEmailCount(0);
+        $this->entityManager->clear();
+
+        $this->getUserByEmail('test@example.org');
+    }
+
     public function testChangeEmailToTakenAddressIsRejected(): void
     {
         $this->client->request(Request::METHOD_GET, '/molshoop/settings');
         $form = $this->client->getCrawler()->filter('form[action*="/molshoop/settings/email"]')->form([
             'change_email_form[email]' => 'user1@example.org',
+            'change_email_form[currentPassword]' => TestFixtures::PASSWORD,
         ]);
         $this->client->submit($form);
 
@@ -216,6 +234,7 @@ final class SettingsControllerTest extends AbstractControllerWebTestCase
         $this->client->request(Request::METHOD_GET, '/molshoop/settings');
         $form = $this->client->getCrawler()->filter('form[action*="/molshoop/settings/email"]')->form([
             'change_email_form[email]' => 'test@example.org',
+            'change_email_form[currentPassword]' => TestFixtures::PASSWORD,
         ]);
         $this->client->submit($form);
 
@@ -262,6 +281,7 @@ final class SettingsControllerTest extends AbstractControllerWebTestCase
         $this->client->request(Request::METHOD_GET, '/molshoop/settings');
         $form = $this->client->getCrawler()->filter('form[action*="/molshoop/settings/email"]')->form([
             'change_email_form[email]' => 'new-address@example.org',
+            'change_email_form[currentPassword]' => TestFixtures::PASSWORD,
         ]);
         $this->client->submit($form);
 

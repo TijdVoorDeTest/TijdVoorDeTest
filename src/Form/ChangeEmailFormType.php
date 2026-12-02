@@ -6,14 +6,16 @@ namespace Tvdt\Form;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Security\Core\Validator\Constraints\UserPassword;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/** @extends AbstractType<array{email: string}> */
+/** @extends AbstractType<array{email: string, currentPassword: string}> */
 final class ChangeEmailFormType extends AbstractType
 {
     public function __construct(private readonly TranslatorInterface $translator) {}
@@ -28,6 +30,16 @@ final class ChangeEmailFormType extends AbstractType
                 'constraints' => [
                     new NotBlank(message: 'Please enter an email address'),
                     new Email(),
+                ],
+                'translation_domain' => false,
+            ])
+            ->add('currentPassword', PasswordType::class, [
+                'label' => $this->translator->trans('Current password'),
+                'attr' => ['autocomplete' => 'current-password'],
+                'mapped' => false,
+                'constraints' => [
+                    new NotBlank(message: 'Please enter your current password'),
+                    new UserPassword(message: 'This is not your current password.'),
                 ],
                 'translation_domain' => false,
             ])
