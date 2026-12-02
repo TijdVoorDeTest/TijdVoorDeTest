@@ -38,7 +38,11 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{- define "tvdt.image" -}}
-{{ .Values.image.repository }}:{{ include "tvdt.imageTag" . }}
+{{- $digest := .Values.image.digest }}
+{{- if not (or $digest .Values.image.tag) }}
+{{- $digest = index .Chart.Annotations "tvdt/image-digest" }}
+{{- end -}}
+{{ .Values.image.repository }}:{{ include "tvdt.imageTag" . }}{{ with $digest }}@{{ . }}{{ end }}
 {{- end }}
 
 {{- define "tvdt.secretName" -}}

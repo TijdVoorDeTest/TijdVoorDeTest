@@ -61,11 +61,16 @@ list therefore only gates `main`.
 - Runs are never cancelled mid-run, because `build-release` publishes. GitHub keeps one queued run per group, so a
   burst of merges runs the first and the latest commit.
 
+The published chart carries the image digest in its `tvdt/image-digest` annotation, so installing it runs exactly
+that image even if the tag is moved. Setting `image.tag` drops the pin, `image.digest` sets one explicitly (needed
+when installing the chart from git).
+
 ## Tags (releases)
 
 A release is the commit main already built, so nothing is rebuilt:
 
-1. Push the commit to main and wait for CI to pass.
+1. Push the commit to main and wait for CI to pass. Tags must look like `v1.2.3` or `v1.2.3-rc.1`, anything else
+   fails the run.
 2. Tag it. `build-release` polls (up to 20 minutes) for the `:<sha>` image. It only exists once main's
    `build-release` passed, so this doubles as the "CI passed on this commit" gate.
 3. `docker buildx imagetools create` retags `:<sha>` as `:<tag>` and `:latest`. Then the chart is published with the tag as version
