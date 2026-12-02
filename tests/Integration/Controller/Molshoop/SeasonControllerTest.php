@@ -512,7 +512,7 @@ final class SeasonControllerTest extends AbstractControllerWebTestCase
 
         $this->client->request(Request::METHOD_POST, '/molshoop/season/krtek/restore', ['_token' => 'nope']);
 
-        self::assertResponseRedirects('/login');
+        self::assertResponseStatusCodeSame(403);
         $this->entityManager->clear();
         $this->assertSame(1, (int) $this->entityManager->getConnection()->fetchOne("select count(*) from season where season_code = 'krtek' and deleted_at is not null"));
     }

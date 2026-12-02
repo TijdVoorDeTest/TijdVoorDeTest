@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Tijd voor de test** is a PHP/Symfony 8.1 application for managing quizzes in the style of **Wie is de Mol?** (WIDM) —
+**Tijd voor de test** is a PHP/Symfony 8.2 application for managing quizzes in the style of **Wie is de Mol?** (WIDM) —
 a Dutch TV show where contestants try to identify a saboteur ("de Mol") among them. At the end of each episode,
 participants take a quiz about the Mol's identity and actions; the candidate with the least correct answers is
 eliminated. This app replicates that quiz format with:
@@ -17,7 +17,7 @@ eliminated. This app replicates that quiz format with:
 
 Tech Stack:
 
-- **Framework**: Symfony 8.1
+- **Framework**: Symfony 8.2
 - **PHP**: 8.5+
 - **Database**: PostgreSQL 16
 - **ORM**: Doctrine
