@@ -9,6 +9,18 @@ data:
   SERVER_NAME: {{ printf ":%d" (int .Values.app.port) | quote }}
   CADDY_GLOBAL_OPTIONS: {{ .Values.app.caddyGlobalOptions | quote }}
   DEFAULT_URI: {{ required "app.defaultUri is required" .Values.app.defaultUri | quote }}
+  {{- if not (hasKey .Values.app.extraEnv "SYMFONY_TRUSTED_HOSTS") }}
+  {{- /* Requests with any other Host header are rejected, so links in emails can't be pointed elsewhere. */}}
+  {{- $hosts := list (required "app.defaultUri must be an absolute URL" (urlParse .Values.app.defaultUri).hostname) }}
+  {{- if .Values.ingress.enabled }}
+  {{- $hosts = concat $hosts .Values.ingress.hosts }}
+  {{- end }}
+  {{- $patterns := list }}
+  {{- range uniq $hosts }}
+  {{- $patterns = append $patterns (printf "^%s$" (regexQuoteMeta . | replace "\\*" "[^.]+")) }}
+  {{- end }}
+  SYMFONY_TRUSTED_HOSTS: {{ join "," $patterns | quote }}
+  {{- end }}
   MAILER_SENDER: {{ required "app.mailerSender is required" .Values.app.mailerSender | quote }}
   SENTRY_ENVIRONMENT: {{ .Values.app.sentryEnvironment | quote }}
   SENTRY_RELEASE: {{ printf "tijdvoordetest@%s" (trimPrefix "v" (include "tvdt.imageTag" .)) | quote }}
