@@ -28,6 +28,12 @@ framework:
             policy: sliding_window
             limit: 5
             interval: '1 hour'
+    exceptions:
+        # Bot noise, kept below the warning level that reaches Loki and Sentry
+        Symfony\Component\HttpKernel\Exception\NotFoundHttpException:
+            log_level: info
+        Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException:
+            log_level: info
 when@test:
     framework:
         test: true

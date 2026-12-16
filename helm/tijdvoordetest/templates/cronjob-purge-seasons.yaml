@@ -36,11 +36,20 @@ spec:
               securityContext:
                 {{- toYaml .Values.securityContext | nindent 16 }}
               args: ["bin/console", "tvdt:purge-deleted-seasons", "--no-interaction"]
+              envFrom:
+                - configMapRef:
+                    name: {{ include "tvdt.fullname" . }}
               env:
                 - name: APP_ENV
                   value: {{ .Values.app.env | quote }}
                 - name: RUN_MIGRATIONS
                   value: "0"
+                - name: SENTRY_DSN
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "tvdt.secretName" . }}
+                      key: sentry-dsn
+                      optional: true
                 {{- include "tvdt.databaseEnv" . | nindent 16 }}
               resources:
                 {{- toYaml .Values.resources | nindent 16 }}
