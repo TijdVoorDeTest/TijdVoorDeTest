@@ -18,7 +18,7 @@ eliminated. This app replicates that quiz format with:
 Tech Stack:
 
 - **Framework**: Symfony 8.2
-- **PHP**: 8.5+
+- **PHP**: 8.6+
 - **Database**: PostgreSQL 16
 - **ORM**: Doctrine
 - **Server**: FrankenPHP with Caddy

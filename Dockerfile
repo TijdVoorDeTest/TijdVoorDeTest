@@ -1,7 +1,9 @@
 #syntax=docker/dockerfile:1
 
 # Versions
-FROM dunglas/frankenphp:1.14-php8.5@sha256:94e4b93b374810913d093166f516a04622bb93129808e6fa7ebbe1f20a2e6a7b AS frankenphp_upstream
+FROM dunglas/frankenphp:1.14-php8.6@sha256:daa6a68f8d59f5d09a1d0ea981e8193c6a9edb8ea81b3071d2b9915fb1b1ba69 AS frankenphp_upstream
+# Successor of the installer bundled with the base image, which needs pecl (gone in PHP 8.6)
+FROM ghcr.io/mlocati/install-php-extensions:0.12.1@sha256:79562e25a7ee275cbd6f9f6e67ac7402a922613d62eeb042fddfb8bef40a1646 AS php_extension_installer
 
 # The different stages of this Dockerfile are meant to be built into separate images
 # https://docs.docker.com/develop/develop-images/multistage-build/#stop-at-a-specific-build-stage
@@ -17,7 +19,10 @@ WORKDIR /app
 
 VOLUME /app/var/
 
+COPY --link --from=php_extension_installer /usr/bin/install-php-extensions /usr/local/bin/
+
 # persistent / runtime deps
+# apcu is pinned to a commit until a release supports PHP 8.6 (#480)
 # hadolint ignore=DL3008
 RUN <<-EOF
 	apt-get update
@@ -28,8 +33,9 @@ RUN <<-EOF
 		git
 	install-php-extensions \
 		@composer \
-		apcu \
+		gh:krakjoe/apcu@fb2c942552a3f5dab7f4dea4afb5cf0831222c57 \
 		intl \
+		mbstring \
 		opcache \
 		zip \
 		gd \
@@ -98,7 +104,7 @@ RUN mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 
 RUN set -eux; \
 	install-php-extensions \
-		xdebug/xdebug@3.5.0 \
+		--unsupported-extensions=force xdebug:3.6.0alpha1 \
 	;
 
 COPY --link frankenphp/conf.d/20-app.dev.ini $PHP_INI_DIR/app.conf.d/
