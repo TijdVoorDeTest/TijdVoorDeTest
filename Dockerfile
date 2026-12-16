@@ -1,7 +1,7 @@
 #syntax=docker/dockerfile:1
 
 # Versions
-FROM dunglas/frankenphp:1.14-php8.5@sha256:b8e0919047838ea32771ef573d74df9a9128de1e908a999366e26c11bc6e7ba4 AS frankenphp_upstream
+FROM dunglas/frankenphp:1.14-php8.5@sha256:94e4b93b374810913d093166f516a04622bb93129808e6fa7ebbe1f20a2e6a7b AS frankenphp_upstream
 
 # The different stages of this Dockerfile are meant to be built into separate images
 # https://docs.docker.com/develop/develop-images/multistage-build/#stop-at-a-specific-build-stage
@@ -21,6 +21,7 @@ VOLUME /app/var/
 # hadolint ignore=DL3008
 RUN <<-EOF
 	apt-get update
+	apt-get upgrade -y
 	apt-get install -y --no-install-recommends \
 		acl \
 		file \
@@ -159,6 +160,13 @@ SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
 ENV APP_ENV=prod
 ENV PHP_INI_SCAN_DIR=":/usr/local/etc/php/app.conf.d"
+
+# Debian security fixes that the base image does not ship yet
+RUN <<-EOF
+	apt-get update
+	apt-get upgrade -y
+	rm -rf /var/lib/apt/lists/*
+EOF
 
 COPY --from=frankenphp_prod_builder /usr/local/bin/frankenphp /usr/local/bin/frankenphp
 COPY --from=frankenphp_prod_builder /usr/local/bin/php /usr/local/bin/php
