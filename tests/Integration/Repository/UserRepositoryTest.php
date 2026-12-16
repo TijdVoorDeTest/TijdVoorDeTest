@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tvdt\Tests\Integration\Repository;
 
 use PHPUnit\Framework\Attributes\CoversClass;
-use Safe\DateTime;
+use Safe\DateTimeImmutable;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Tvdt\DataFixtures\TestFixtures;
 use Tvdt\Entity\BankQuestion;
@@ -148,7 +148,7 @@ final class UserRepositoryTest extends DatabaseTestCase
         $season = $this->getSeasonByCode('doomd');
         $seasonId = $season->id->toString();
 
-        $season->setDeletedAt(new DateTime());
+        $season->setDeletedAt(new DateTimeImmutable());
         $this->entityManager->flush();
         $this->entityManager->clear();
 

@@ -6,7 +6,6 @@ namespace Tvdt\Tests\Integration\Repository;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Safe\DateTime;
 use Safe\DateTimeImmutable;
 use Tvdt\Entity\BankQuestion;
 use Tvdt\Entity\Season;
@@ -107,8 +106,8 @@ final class SeasonRepositoryTest extends DatabaseTestCase
 
     public function testFindSoftDeletedForUserOnlyReturnsTheUsersDeletedSeasons(): void
     {
-        $this->softDelete('krtek', new DateTime('-2 days'));
-        $this->softDelete('bbbbb', new DateTime('-1 day'));
+        $this->softDelete('krtek', new DateTimeImmutable('-2 days'));
+        $this->softDelete('bbbbb', new DateTimeImmutable('-1 day'));
 
         $seasons = $this->seasonRepository->findSoftDeletedForUser($this->getUserByEmail('krtek-admin@example.org'));
 
@@ -124,8 +123,8 @@ final class SeasonRepositoryTest extends DatabaseTestCase
 
     public function testFindAllSoftDeletedReturnsEveryDeletedSeasonNewestFirst(): void
     {
-        $this->softDelete('krtek', new DateTime('-3 days'));
-        $this->softDelete('bbbbb', new DateTime('-1 day'));
+        $this->softDelete('krtek', new DateTimeImmutable('-3 days'));
+        $this->softDelete('bbbbb', new DateTimeImmutable('-1 day'));
 
         $seasons = $this->seasonRepository->findAllSoftDeleted();
 
@@ -136,7 +135,7 @@ final class SeasonRepositoryTest extends DatabaseTestCase
     {
         $this->assertNotInstanceOf(Season::class, $this->seasonRepository->findOneSoftDeletedBySeasonCode('krtek'));
 
-        $this->softDelete('krtek', new DateTime());
+        $this->softDelete('krtek', new DateTimeImmutable());
 
         $this->assertInstanceOf(Season::class, $this->seasonRepository->findOneSoftDeletedBySeasonCode('krtek'));
         $this->assertNotInstanceOf(Season::class, $this->seasonRepository->findOneBySeasonCode('krtek'));
@@ -144,15 +143,15 @@ final class SeasonRepositoryTest extends DatabaseTestCase
 
     public function testFindSoftDeletedOlderThanOnlyReturnsSeasonsPastTheThreshold(): void
     {
-        $this->softDelete('krtek', new DateTime('-40 days'));
-        $this->softDelete('bbbbb', new DateTime('-5 days'));
+        $this->softDelete('krtek', new DateTimeImmutable('-40 days'));
+        $this->softDelete('bbbbb', new DateTimeImmutable('-5 days'));
 
         $seasons = $this->seasonRepository->findSoftDeletedOlderThan(new DateTimeImmutable('-31 days'));
 
         $this->assertSame(['krtek'], array_map(static fn (Season $s): string => $s->seasonCode, $seasons));
     }
 
-    private function softDelete(string $seasonCode, \DateTime $deletedAt): void
+    private function softDelete(string $seasonCode, \DateTimeImmutable $deletedAt): void
     {
         $this->getSeasonByCode($seasonCode)->setDeletedAt($deletedAt);
         $this->entityManager->flush();
@@ -161,7 +160,7 @@ final class SeasonRepositoryTest extends DatabaseTestCase
 
     public function testDeleteIfStillExpiredSkipsASeasonRestoredAfterItWasSelected(): void
     {
-        $this->softDelete('krtek', new DateTime('-40 days'));
+        $this->softDelete('krtek', new DateTimeImmutable('-40 days'));
         $threshold = new DateTimeImmutable('-31 days');
         $selected = $this->seasonRepository->findSoftDeletedOlderThan($threshold)[0];
 
@@ -174,7 +173,7 @@ final class SeasonRepositoryTest extends DatabaseTestCase
 
     public function testDeleteIfStillExpiredPurgesAnExpiredSeason(): void
     {
-        $this->softDelete('krtek', new DateTime('-40 days'));
+        $this->softDelete('krtek', new DateTimeImmutable('-40 days'));
         $threshold = new DateTimeImmutable('-31 days');
         $selected = $this->seasonRepository->findSoftDeletedOlderThan($threshold)[0];
 
@@ -188,7 +187,7 @@ final class SeasonRepositoryTest extends DatabaseTestCase
         $season = new Season();
         $season->name = 'Short lived';
         $season->seasonCode = 'zzzzz';
-        $season->setDeletedAt(new DateTime());
+        $season->setDeletedAt(new DateTimeImmutable());
 
         $this->entityManager->persist($season);
         $this->entityManager->flush();

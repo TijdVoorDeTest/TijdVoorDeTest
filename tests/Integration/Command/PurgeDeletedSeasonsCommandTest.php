@@ -6,7 +6,7 @@ namespace Tvdt\Tests\Integration\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Safe\DateTime;
+use Safe\DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Command\Command;
@@ -28,8 +28,8 @@ final class PurgeDeletedSeasonsCommandTest extends KernelTestCase
         $this->entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $this->commandTester = new CommandTester(new Application($kernel)->find('tvdt:purge-deleted-seasons'));
 
-        $this->softDelete('krtek', new DateTime(\sprintf('-%d days', Season::RETENTION_DAYS + 1)));
-        $this->softDelete('bbbbb', new DateTime(\sprintf('-%d days', Season::RETENTION_DAYS - 1)));
+        $this->softDelete('krtek', new DateTimeImmutable(\sprintf('-%d days', Season::RETENTION_DAYS + 1)));
+        $this->softDelete('bbbbb', new DateTimeImmutable(\sprintf('-%d days', Season::RETENTION_DAYS - 1)));
     }
 
     public function testPurgesOnlySeasonsPastTheRetentionPeriod(): void
@@ -64,7 +64,7 @@ final class PurgeDeletedSeasonsCommandTest extends KernelTestCase
         $this->assertSame(1, $this->rowCount('bbbbb'));
     }
 
-    private function softDelete(string $seasonCode, \DateTime $deletedAt): void
+    private function softDelete(string $seasonCode, \DateTimeImmutable $deletedAt): void
     {
         $season = $this->entityManager->getRepository(Season::class)->findOneBy(['seasonCode' => $seasonCode]);
         $this->assertInstanceOf(Season::class, $season);

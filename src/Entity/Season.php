@@ -8,7 +8,6 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
-use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 use Tvdt\Repository\SeasonRepository;
@@ -17,7 +16,7 @@ use Tvdt\Repository\SeasonRepository;
 #[ORM\Entity(repositoryClass: SeasonRepository::class)]
 class Season
 {
-    use SoftDeleteableEntity;
+    use SoftDeleteableTrait;
 
     /** Days a soft-deleted season is kept before the purge job removes it for good. UI text promises one day less. */
     public const int RETENTION_DAYS = 31;

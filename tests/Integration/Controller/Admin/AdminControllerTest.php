@@ -6,7 +6,7 @@ namespace Tvdt\Tests\Integration\Controller\Admin;
 
 use Doctrine\Bundle\DoctrineBundle\DataCollector\DoctrineDataCollector;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Safe\DateTime;
+use Safe\DateTimeImmutable;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Profiler\Profile;
@@ -292,7 +292,7 @@ final class AdminControllerTest extends AbstractControllerWebTestCase
 
     public function testDeletedSeasonsTabListsDeletedSeasonsWithOwnersAndRestoreButton(): void
     {
-        $this->getSeasonByCode('krtek')->setDeletedAt(new DateTime());
+        $this->getSeasonByCode('krtek')->setDeletedAt(new DateTimeImmutable());
         $this->entityManager->flush();
 
         $crawler = $this->client->request(Request::METHOD_GET, '/admin/seasons/deleted');
@@ -322,7 +322,7 @@ final class AdminControllerTest extends AbstractControllerWebTestCase
             $season->name = \sprintf('Deleted Season %d', $i);
             $season->seasonCode = \sprintf('dl%03d', $i);
             $season->addOwner($owner);
-            $season->setDeletedAt(new DateTime());
+            $season->setDeletedAt(new DateTimeImmutable());
 
             $this->entityManager->persist($season);
         }
