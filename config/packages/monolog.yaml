@@ -35,7 +35,7 @@ when@prod:
             main:
                 type: fingers_crossed
                 action_level: error
-                # Warnings and up always reach stderr (Loki), lower levels only when the request hits an error
+                # Warnings and up always reach stderr, lower levels only when the request hits an error
                 passthru_level: warning
                 handler: nested
                 excluded_http_codes: [404, 405]
