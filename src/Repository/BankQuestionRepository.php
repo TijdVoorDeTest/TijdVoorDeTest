@@ -23,7 +23,7 @@ class BankQuestionRepository extends ServiceEntityRepository
     {
         $queryBuilder = $this->createQueryBuilder('bq')
             ->where('bq.season = :season')
-            ->orderBy('bq.question', 'ASC')
+            ->orderBy('bq.question', \SortDirection::Ascending)
             ->setParameter('season', $season);
 
         if ($label instanceof QuestionLabel) {

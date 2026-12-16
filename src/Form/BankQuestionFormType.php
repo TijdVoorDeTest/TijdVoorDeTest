@@ -47,7 +47,7 @@ class BankQuestionFormType extends AbstractType
                 'query_builder' => static fn (QuestionLabelRepository $repository): QueryBuilder => $repository
                     ->createQueryBuilder('l')
                     ->where('l.season = :season')
-                    ->orderBy('l.name', 'ASC')
+                    ->orderBy('l.name', \SortDirection::Ascending)
                     ->setParameter('season', $season),
             ])
             ->add('answers', CollectionType::class, [

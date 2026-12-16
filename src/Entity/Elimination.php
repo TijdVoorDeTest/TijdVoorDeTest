@@ -41,7 +41,7 @@ class Elimination
      * @var Collection<int, EliminationScreenView>
      */
     #[ORM\OneToMany(targetEntity: EliminationScreenView::class, mappedBy: 'elimination', orphanRemoval: true)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     public private(set) Collection $screenViews;
 
     public function __construct(

@@ -38,17 +38,17 @@ class Season
 
     /** @var Collection<int, Quiz> */
     #[ORM\OneToMany(targetEntity: Quiz::class, mappedBy: 'season', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     public private(set) Collection $quizzes;
 
     /** @var Collection<int, Candidate> */
     #[ORM\OneToMany(targetEntity: Candidate::class, mappedBy: 'season', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['name' => 'ASC'])]
+    #[ORM\OrderBy(['name' => \SortDirection::Ascending])]
     public private(set) Collection $candidates;
 
     /** @var Collection<int, User> */
     #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'seasons')]
-    #[ORM\OrderBy(['email' => 'ASC'])]
+    #[ORM\OrderBy(['email' => \SortDirection::Ascending])]
     public private(set) Collection $owners;
 
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
@@ -61,12 +61,12 @@ class Season
 
     /** @var Collection<int, BankQuestion> */
     #[ORM\OneToMany(targetEntity: BankQuestion::class, mappedBy: 'season', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['question' => 'ASC'])]
+    #[ORM\OrderBy(['question' => \SortDirection::Ascending])]
     public private(set) Collection $bankQuestions;
 
     /** @var Collection<int, QuestionLabel> */
     #[ORM\OneToMany(targetEntity: QuestionLabel::class, mappedBy: 'season', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['name' => 'ASC'])]
+    #[ORM\OrderBy(['name' => \SortDirection::Ascending])]
     public private(set) Collection $questionLabels;
 
     public function __construct()

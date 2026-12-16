@@ -32,7 +32,7 @@ class Quiz
 
     /** @var Collection<int, Question> */
     #[ORM\OneToMany(targetEntity: Question::class, mappedBy: 'quiz', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['ordering' => 'ASC'])]
+    #[ORM\OrderBy(['ordering' => \SortDirection::Ascending])]
     public private(set) Collection $questions;
 
     /** @var Collection<int, QuizCandidate> */
@@ -47,7 +47,7 @@ class Quiz
 
     /** @var Collection<int, Elimination> */
     #[ORM\OneToMany(targetEntity: Elimination::class, mappedBy: 'quiz', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['createdAt' => 'DESC'])]
+    #[ORM\OrderBy(['createdAt' => \SortDirection::Descending])]
     public private(set) Collection $eliminations;
 
     public function __construct()

@@ -79,7 +79,7 @@ class SeasonRepository extends ServiceEntityRepository
             /** @var list<Season> $seasons */
             $seasons = $this->createQueryBuilder('s')
                 ->where('s.deletedAt is not null')
-                ->orderBy('s.deletedAt', 'DESC')
+                ->orderBy('s.deletedAt', \SortDirection::Descending)
                 ->getQuery()
                 ->getResult();
 
@@ -131,7 +131,7 @@ class SeasonRepository extends ServiceEntityRepository
         $seasons = $this->createQueryBuilder('s')
             ->leftJoin('s.activeQuiz', 'aq')
             ->addSelect('aq')
-            ->orderBy('s.name', 'ASC')
+            ->orderBy('s.name', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
 
