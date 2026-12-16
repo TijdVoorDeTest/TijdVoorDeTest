@@ -30,6 +30,7 @@ class LogEntry extends AbstractLogEntry
 
     /**
      * Narrows the parent's mutable DateTime, which PHPStan sees as a type conflict.
+     * ponytail: drop this override and setLoggedAt() once Gedmo's AbstractLogEntry maps datetime_immutable.
      *
      * @var \DateTimeImmutable|null
      */

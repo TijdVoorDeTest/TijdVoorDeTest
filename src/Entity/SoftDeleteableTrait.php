@@ -8,6 +8,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /** Immutable version of Gedmo's SoftDeleteableEntity, which maps the deprecated mutable datetime type. */
+// ponytail: local copy, go back to Gedmo's trait once it maps datetime_immutable.
 trait SoftDeleteableTrait
 {
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
