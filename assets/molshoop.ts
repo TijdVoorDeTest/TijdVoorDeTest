@@ -1,6 +1,3 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap-icons/font/bootstrap-icons.min.css';
-import './styles/molshoop.scss';
 import '@hotwired/turbo';
 import './stimulus.ts';
 import './bootstrap.ts';

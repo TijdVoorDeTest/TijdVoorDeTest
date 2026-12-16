@@ -1,5 +1,10 @@
 {% extends 'base.html.twig' %}
-{% block importmap %}{{ importmap('molshoop') }}{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap/dist/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/font/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/molshoop.scss') }}">
+{% endblock %}
+{% block importmap %}{{ importmap('molshoop', {nonce: csp_nonce()}) }}{% endblock %}
 {% block head_extra %}
     <meta name="sentry-dsn" content="{{ sentry_dsn }}">
     <meta name="user-email" content="{{ app.user ? app.user.userIdentifier : '' }}">

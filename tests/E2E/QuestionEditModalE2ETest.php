@@ -55,9 +55,8 @@ final class QuestionEditModalE2ETest extends AbstractE2ETestCase
     }
 
     /**
-     * The toggle button flips the hidden checkbox's `.checked` property directly via plain JS
-     * (see answer_row.html.twig), rather than through user interaction or a Stimulus action, so
-     * it must dispatch its own bubbling change event for bo--modal's markDirty to see it — a
+     * The toggle button flips the hidden checkbox's `.checked` property from
+     * bo--form-collection's toggleCorrect(), rather than through user interaction, so it must dispatch its own bubbling change event for bo--modal's markDirty to see it — a
      * WebTestCase crawler never executes this client-side wiring, only a real browser does.
      */
     public function testTogglingCorrectAnswerBlocksEscapeDismissal(): void

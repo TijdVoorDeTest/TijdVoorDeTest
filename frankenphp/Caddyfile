@@ -57,7 +57,8 @@
 	# overly-broad referrer leakage. HSTS is set in compose.prod.yaml only, so a
 	# local https://localhost never gets pinned in the browser.
 	header {
-		Content-Security-Policy "frame-ancestors 'none'"
+		# Pages get the full policy from ContentSecurityPolicyListener, this covers static files
+		?Content-Security-Policy "frame-ancestors 'none'"
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 	}
