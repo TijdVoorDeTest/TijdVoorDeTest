@@ -6,7 +6,7 @@ namespace Tvdt\Controller\Molshoop;
 
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
-use Safe\DateTime;
+use Safe\DateTimeImmutable;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormError;
@@ -224,7 +224,7 @@ class SeasonController extends AbstractController
         // candidates, or answers, so owners and admins can restore it (restoreSeason()) until
         // Season::RETENTION_DAYS have passed. Permanent removal only happens via GDPR account
         // deletion (UserRepository::deleteUser()) or the purge command (PurgeDeletedSeasonsCommand).
-        $season->setDeletedAt(new DateTime());
+        $season->setDeletedAt(new DateTimeImmutable());
         $this->em->flush();
 
         $this->addFlash(FlashType::Success, $this->translator->trans('Season deleted'));

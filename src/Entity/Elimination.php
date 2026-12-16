@@ -9,8 +9,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
-use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
-use Gedmo\Timestampable\Traits\TimestampableEntity;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\Uid\Uuid;
@@ -21,8 +19,7 @@ use Tvdt\Repository\EliminationRepository;
 #[ORM\Entity(repositoryClass: EliminationRepository::class)]
 class Elimination
 {
-    use SoftDeleteableEntity;
-    use TimestampableEntity;
+    use SoftDeleteableTrait;
 
     #[ORM\Column(type: UuidType::NAME, unique: true)]
     #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
@@ -33,6 +30,15 @@ class Elimination
     /** @var array<string, string> */
     #[ORM\Column(type: Types::JSONB)]
     public array $data = [];
+
+    // ponytail: inlined, go back to Gedmo's TimestampableEntity once it maps datetime_immutable.
+    #[Gedmo\Timestampable(on: 'create')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    public private(set) \DateTimeImmutable $createdAt;
+
+    #[Gedmo\Timestampable(on: 'update')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    public private(set) \DateTimeImmutable $updatedAt;
 
     /**
      * Ordered by id (a time-ordered UUIDv7) rather than created, since created has only second precision and

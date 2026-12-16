@@ -1,0 +1,21 @@
+name: Set up Docker Buildx
+description: Sets up Buildx, pulling Docker Hub images through Google's mirror to avoid Docker Hub's anonymous rate limit.
+
+runs:
+  using: composite
+  steps:
+    # For pulls by the Docker daemon itself, such as postgres and the BuildKit image.
+    - name: Configure Docker Hub mirror
+      shell: bash
+      run: |
+        config=/etc/docker/daemon.json
+        current=$(sudo cat "$config" 2>/dev/null || echo '{}')
+        jq '."registry-mirrors" = ["https://mirror.gcr.io"]' <<< "$current" | sudo tee "$config" > /dev/null
+        sudo systemctl restart docker
+    # BuildKit runs in its own container and needs the mirror configured separately, for base images.
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      with:
+        buildkitd-config-inline: |
+          [registry."docker.io"]
+            mirrors = ["mirror.gcr.io"]

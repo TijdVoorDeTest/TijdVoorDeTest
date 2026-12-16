@@ -301,7 +301,7 @@ class DataExportService
         $row = 2;
         foreach ($quiz->eliminations as $elimination) {
             $line = [
-                $elimination->getCreatedAt()?->format(\DateTimeInterface::ATOM) ?? '',
+                $elimination->createdAt->format(\DateTimeInterface::ATOM),
                 $elimination->getDeletedAt()?->format(\DateTimeInterface::ATOM) ?? '',
             ];
 
@@ -329,7 +329,7 @@ class DataExportService
         foreach ($quiz->eliminations as $elimination) {
             foreach ($elimination->screenViews as $screenView) {
                 $sheet->fromArray([
-                    $elimination->getCreatedAt()?->format(\DateTimeInterface::ATOM) ?? '',
+                    $elimination->createdAt->format(\DateTimeInterface::ATOM),
                     $screenView->candidate->name,
                     $screenView->colour->value,
                     $screenView->created->format(\DateTimeInterface::ATOM),

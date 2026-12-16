@@ -6,7 +6,6 @@ namespace Tvdt\Tests\Integration\Controller\Molshoop;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Safe\DateTime;
 use Safe\DateTimeImmutable;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -407,8 +406,8 @@ final class SettingsControllerTest extends AbstractControllerWebTestCase
     public function testSettingsPageListsOnlyTheUsersDeletedSeasonsWithARestoreButton(): void
     {
         $this->loginAs('krtek-admin@example.org');
-        $this->getSeasonByCode('krtek')->setDeletedAt(new DateTime());
-        $this->getSeasonByCode('bbbbb')->setDeletedAt(new DateTime());
+        $this->getSeasonByCode('krtek')->setDeletedAt(new DateTimeImmutable());
+        $this->getSeasonByCode('bbbbb')->setDeletedAt(new DateTimeImmutable());
         $this->entityManager->flush();
 
         $crawler = $this->client->request(Request::METHOD_GET, '/molshoop/settings');

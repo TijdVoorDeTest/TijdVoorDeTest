@@ -8,7 +8,7 @@ use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Safe\DateTime;
+use Safe\DateTimeImmutable;
 use Symfony\Component\HttpFoundation\Request;
 use Tvdt\Controller\Molshoop\SeasonController;
 use Tvdt\Entity\Candidate;
@@ -532,7 +532,7 @@ final class SeasonControllerTest extends AbstractControllerWebTestCase
 
     private function softDeleteSeason(string $seasonCode): void
     {
-        $this->getSeasonByCode($seasonCode)->setDeletedAt(new DateTime());
+        $this->getSeasonByCode($seasonCode)->setDeletedAt(new DateTimeImmutable());
         $this->entityManager->flush();
         $this->entityManager->clear();
     }

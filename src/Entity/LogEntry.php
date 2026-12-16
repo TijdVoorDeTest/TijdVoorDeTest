@@ -8,6 +8,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Loggable\Entity\MappedSuperclass\AbstractLogEntry;
 use Gedmo\Loggable\Entity\Repository\LogEntryRepository;
+use Safe\DateTimeImmutable;
 
 /**
  * Custom LogEntry that stores change data as JSON (instead of serialized `array`)
@@ -26,4 +27,21 @@ class LogEntry extends AbstractLogEntry
     #[ORM\Column(type: Types::JSON, nullable: true)]
     #[\Override]
     protected $data;
+
+    /**
+     * Narrows the parent's mutable DateTime, which PHPStan sees as a type conflict.
+     * ponytail: drop this override and setLoggedAt() once Gedmo's AbstractLogEntry maps datetime_immutable.
+     *
+     * @var \DateTimeImmutable|null
+     */
+    #[ORM\Column(name: 'logged_at', type: Types::DATETIME_IMMUTABLE)]
+    #[\Override]
+    // @phpstan-ignore property.phpDocType, doctrine.columnType
+    protected $loggedAt;
+
+    #[\Override]
+    public function setLoggedAt(): void
+    {
+        $this->loggedAt = new DateTimeImmutable();
+    }
 }

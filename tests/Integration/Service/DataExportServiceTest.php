@@ -9,7 +9,7 @@ use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Reader;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Safe\DateTime;
+use Safe\DateTimeImmutable;
 use Tvdt\Entity\Answer;
 use Tvdt\Entity\Elimination;
 use Tvdt\Entity\EliminationScreenView;
@@ -172,7 +172,7 @@ final class DataExportServiceTest extends DatabaseTestCase
     public function testSeasonsSheetAndSeasonInfoSheetIncludeSoftDeletedSeason(): void
     {
         $season = $this->getSeasonByCode('krtek');
-        $season->setDeletedAt(new DateTime());
+        $season->setDeletedAt(new DateTimeImmutable());
 
         $this->entityManager->flush();
         $this->entityManager->clear();
