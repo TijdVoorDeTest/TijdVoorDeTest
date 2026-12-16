@@ -16,3 +16,5 @@ composer.lock text eol=lf merge=ours
 *.ico binary
 *.png binary
 config/reference.php linguist-generated
+config/schema.json linguist-generated
+symfony.lock linguist-generated
