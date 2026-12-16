@@ -386,7 +386,8 @@ Runs on all pushes to main and pull requests.
   rename those two jobs without updating the ruleset.
 - **Tags**: tag runs only run `build-release`, which retags the `:<sha>` image from main as `:<tag>` and `:latest` instead of
   rebuilding. It polls for up to 20 minutes for that image, which only exists once main's `build-release` passed, so
-  push to main and wait for CI before tagging. `GIT_TAG` is not baked into the image, the Helm chart sets it at runtime
+  push to main and wait for CI before tagging. Releases are normally cut with the manual `Release` workflow
+  (`release.yml`, `bump` = patch/minor/major), which creates the tag and GitHub Release and dispatches the tag run. `GIT_TAG` is not baked into the image, the Helm chart sets it at runtime
   when the image tag is a version.
 
 ## Important Files & Conventions

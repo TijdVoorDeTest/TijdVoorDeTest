@@ -1,0 +1,82 @@
+name: Release
+
+# Manual only. Picks the next version from the latest vX.Y.Z tag, creates the tag and the
+# GitHub Release on the latest main commit, then starts the tag run of CI (build-release),
+# which retags that commit's image. See docs/ci.md.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Which part of the version to bump
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Tag and Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write # create the tag and the GitHub Release
+      actions: write # dispatch the tag run of ci.yml (tags made with GITHUB_TOKEN do not trigger it)
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BUMP: ${{ inputs.bump }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require a green CI run on this commit
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&branch=main&event=push&status=success" --jq '.total_count')
+          if [[ "$count" -eq 0 ]]; then
+            echo "::error::No successful CI run on main for $GITHUB_SHA. Wait for CI to pass (or re-run it) and try again."
+            exit 1
+          fi
+
+      - name: Work out the next version
+        id: version
+        run: |
+          latest=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n1 || true)
+          latest="${latest:-v0.0.0}"
+          IFS=. read -r major minor patch <<< "${latest#v}"
+          case "$BUMP" in
+            major) major=$((major + 1)); minor=0; patch=0 ;;
+            minor) minor=$((minor + 1)); patch=0 ;;
+            patch) patch=$((patch + 1)) ;;
+            *) echo "::error::Unknown bump '$BUMP'"; exit 1 ;;
+          esac
+          next="v$major.$minor.$patch"
+          if git rev-parse -q --verify "refs/tags/$next" >/dev/null; then
+            echo "::error::Tag $next already exists"
+            exit 1
+          fi
+          echo "Releasing $next (previous: $latest)"
+          echo "tag=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Create tag and GitHub Release
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+
+      # A tag created with GITHUB_TOKEN does not trigger the push: tags run of ci.yml,
+      # but workflow_dispatch is exempt, and on a tag ref it runs build-release.
+      - name: Start the tag run of CI
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh workflow run ci.yml --ref "$TAG"

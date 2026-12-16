@@ -67,7 +67,18 @@ when installing the chart from git).
 
 ## Tags (releases)
 
-A release is the commit main already built, so nothing is rebuilt:
+A release is the commit main already built, so nothing is rebuilt. The usual way is the **Release** workflow
+(`.github/workflows/release.yml`), run by hand from the Actions tab or with `gh workflow run release.yml -f bump=minor`
+(`bump` is `patch`, `minor` or `major`). It only runs on `main` and:
+
+1. Checks that CI succeeded on the latest main commit, and fails early if not.
+2. Computes the next `vX.Y.Z` from the highest existing `vX.Y.Z` tag (the first release starts from `v0.0.0`).
+3. Creates the tag and a GitHub Release with generated notes (`gh release create`).
+4. Starts the tag run with `gh workflow run ci.yml --ref <tag>`. A tag created with `GITHUB_TOKEN` does not trigger the
+   `push: tags` run, but `workflow_dispatch` is exempt, so no PAT or GitHub App secret is needed.
+
+Tagging by hand still works, and then the steps below apply (the GitHub Release is yours to create):
+
 
 1. Push the commit to main and wait for CI to pass. Tags must look like `v1.2.3` or `v1.2.3-rc.1`, anything else
    fails the run.
