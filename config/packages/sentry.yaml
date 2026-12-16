@@ -13,6 +13,9 @@ when@prod:
             # see https://docs.sentry.io/platforms/php/data-management/data-collected/ for more info
             # send_default_pii: true
             enable_logs: true
+            # The SDK collects the request URL itself, past the Monolog processor that redacts tokens
+            before_send: Tvdt\Log\RedactSentryEvent
+            before_send_transaction: Tvdt\Log\RedactSentryEvent
             ignore_exceptions:
                 - 'Symfony\Component\ErrorHandler\Error\FatalError'
                 - 'Symfony\Component\Debug\Exception\FatalErrorException'

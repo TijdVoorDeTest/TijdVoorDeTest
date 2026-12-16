@@ -30,10 +30,10 @@ final class RedactTokensProcessor
         );
     }
 
-    private function redact(string $value): string
+    public function redact(string $value): string
     {
         return preg_replace(
-            ['#(/reset-password/reset/)[^?\s"]+#', '#([?&](?:signature|token)=)[^&\s"]*#'],
+            ['#(/reset-password/reset/)[^?\s"]+#', '#((?:^|[?&])(?:signature|token)=)[^&\s"]*#'],
             '$1REDACTED',
             $value,
         );

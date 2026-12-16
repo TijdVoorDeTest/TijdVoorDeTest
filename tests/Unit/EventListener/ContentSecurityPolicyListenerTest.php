@@ -37,6 +37,7 @@ final class ContentSecurityPolicyListenerTest extends TestCase
     public static function dsnProvider(): iterable
     {
         yield 'configured DSN' => ['https://key@o1.ingest.example.org/2', "connect-src 'self' https://o1.ingest.example.org;"];
+        yield 'DSN with a port' => ['https://key@sentry.example.org:8443/2', "connect-src 'self' https://sentry.example.org:8443;"];
         yield 'no DSN, local Spotlight sidecar' => [null, "connect-src 'self' http://localhost:8969;"];
     }
 

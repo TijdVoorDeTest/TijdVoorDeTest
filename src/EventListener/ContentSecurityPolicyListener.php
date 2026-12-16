@@ -76,6 +76,8 @@ final readonly class ContentSecurityPolicyListener
 
         $parts = parse_url($this->sentryDsn);
 
-        return \sprintf('%s://%s', $parts['scheme'] ?? 'https', $parts['host'] ?? '');
+        $port = isset($parts['port']) ? ':'.$parts['port'] : '';
+
+        return \sprintf('%s://%s%s', $parts['scheme'] ?? 'https', $parts['host'] ?? '', $port);
     }
 }
