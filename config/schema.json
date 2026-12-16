@@ -9773,11 +9773,7 @@
                                         }
                                     }
                                 ],
-                                "default": [
-                                    "%kernel.project_dir%",
-                                    ".",
-                                    "/usr/local/lib/php"
-                                ]
+                                "description": "The prefixes to strip from the file paths of stack frames. If empty or not set, defaults to the project directory followed by the entries of the PHP include path."
                             },
                             "sample_rate": {
                                 "$ref": "#/$defs/types/number",
@@ -10063,11 +10059,7 @@
                                         "items": {
                                             "$ref": "#/$defs/types/scalar"
                                         },
-                                        "default": [
-                                            "%kernel.project_dir%",
-                                            ".",
-                                            "/usr/local/lib/php"
-                                        ]
+                                        "description": "The prefixes to strip from the file paths of stack frames. If empty or not set, defaults to the project directory followed by the entries of the PHP include path."
                                     }
                                 ]
                             }
@@ -10075,11 +10067,7 @@
                         "additionalProperties": false,
                         "default": {
                             "integrations": [],
-                            "prefixes": [
-                                "%kernel.project_dir%",
-                                ".",
-                                "/usr/local/lib/php"
-                            ],
+                            "prefixes": [],
                             "log_flush_threshold": null,
                             "metric_flush_threshold": null,
                             "enable_metrics": true,
@@ -10875,6 +10863,11 @@
                         "$ref": "#/$defs/types/integer",
                         "default": 3600,
                         "description": "The length of time in seconds that a signed URI is valid for after it is created."
+                    },
+                    "sign_without_host": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Sign the path only, so that the signature does not cover the scheme and host."
                     }
                 },
                 "additionalProperties": false
