@@ -36,7 +36,7 @@ class Question implements \Stringable
 
     /** @var Collection<int, Answer> */
     #[ORM\OneToMany(targetEntity: Answer::class, mappedBy: 'question', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['ordering' => 'ASC'])]
+    #[ORM\OrderBy(['ordering' => \SortDirection::Ascending])]
     public private(set) Collection $answers;
 
     public function __construct()

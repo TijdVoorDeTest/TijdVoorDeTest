@@ -48,7 +48,7 @@ class BankQuestion implements \Stringable
     /** @var Collection<int, BankAnswer> */
     #[Map(if: false)]
     #[ORM\OneToMany(targetEntity: BankAnswer::class, mappedBy: 'bankQuestion', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['ordering' => 'ASC'])]
+    #[ORM\OrderBy(['ordering' => \SortDirection::Ascending])]
     public private(set) Collection $answers;
 
     /** @var Collection<int, BankQuestionUsage> */

@@ -83,7 +83,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     {
         /** @var list<User> $users */
         $users = $this->createQueryBuilder('u')
-            ->orderBy('u.email', 'ASC')
+            ->orderBy('u.email', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
 
