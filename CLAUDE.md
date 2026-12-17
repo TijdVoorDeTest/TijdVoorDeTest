@@ -339,6 +339,9 @@ it's the single most common perf bug to introduce in this codebase.
 - Sass sources in `assets/styles/`, compiled via `bin/console sass:build`
 - Production: Assets precompiled during Docker build
 - Development: Watch mode enabled in FrankenPHP container
+- **Content-Security-Policy** (`ContentSecurityPolicyListener`): no inline `<script>` without `csp_nonce()` and no
+  `on*=` handlers, use Stimulus actions. Load CSS with `<link>` in the base templates, not with a TS import (the
+  importmap turns those into `data:` scripts, which the policy blocks). Pass `{nonce: csp_nonce()}` to `importmap()`.
 - **Modals containing a form**: always wire up the `bo--modal` Stimulus controller's dirty-tracking, even when the
   modal is opened via plain `data-bs-toggle="modal"` rather than `bo--modal#open`'s turbo-frame loading. Add
   `data-controller="bo--modal" data-bo--modal-target="modal"` and `data-action="hidden.bs.modal->bo--modal#resetDirty"`

@@ -61,6 +61,21 @@ export default class extends Controller {
         this._notifyChange();
     }
 
+    toggleCorrect(event: Event): void {
+        const button = event.currentTarget as HTMLButtonElement;
+        const checkbox = button.closest('[data-collection-item]')!
+            .querySelector<HTMLInputElement>('input[type="checkbox"]')!;
+        checkbox.checked = !checkbox.checked;
+        // Bubbles, so bo--modal marks the form dirty
+        checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+        button.classList.toggle('btn-success', checkbox.checked);
+        button.classList.toggle('btn-danger', !checkbox.checked);
+        button.setAttribute('aria-pressed', String(checkbox.checked));
+        button.querySelector('i')!.className = checkbox.checked
+            ? 'bi bi-check-lg'
+            : 'bi bi-x-lg';
+    }
+
     sortAlphabetically(): void {
         const items = [...this.collectionTarget.children];
         items.sort((a, b) => {

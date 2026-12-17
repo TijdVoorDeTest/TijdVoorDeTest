@@ -112,3 +112,38 @@ Deno.test('randomize keeps the same set of items and resyncs ordering', () => {
         ['0', '1', '2', '3'],
     );
 });
+
+Deno.test('toggleCorrect flips the checkbox, restyles the button and announces the change', () => {
+    const checkbox = Object.assign(new EventTarget(), { checked: false });
+    const changes: boolean[] = [];
+    checkbox.addEventListener('change', (e) => changes.push(e.bubbles));
+
+    const classes: Record<string, boolean> = {};
+    const attributes: Record<string, string> = {};
+    const icon = { className: '' };
+    const button = {
+        closest: () => ({ querySelector: () => checkbox }),
+        querySelector: () => icon,
+        classList: {
+            toggle: (name: string, on: boolean) => classes[name] = on,
+        },
+        setAttribute: (name: string, value: string) => attributes[name] = value,
+    };
+    const controller = makeController([]);
+    const click = () =>
+        controller.toggleCorrect({ currentTarget: button } as never);
+    const state = () => [
+        checkbox.checked,
+        classes['btn-success'],
+        classes['btn-danger'],
+        attributes['aria-pressed'],
+        icon.className,
+    ];
+
+    click();
+    assertEquals(state(), [true, true, false, 'true', 'bi bi-check-lg']);
+    click();
+    assertEquals(state(), [false, false, true, 'false', 'bi bi-x-lg']);
+    // Bubbling, or bo--modal never marks the form dirty
+    assertEquals(changes, [true, true]);
+});
