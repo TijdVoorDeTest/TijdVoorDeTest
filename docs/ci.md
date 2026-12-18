@@ -44,7 +44,7 @@ list therefore only gates `main`.
 
 ## Pull requests
 
-- `changes` lists the PR's files. If **every** file is on the skip list (docs, `.idea`, `renovate.json`, workflows
+- `changes` lists the PR's files. If **every** file is on the skip list (docs, `.idea`, `renovate.json5`, workflows
   other than `ci.yml`), `build`, `quality` and `tests` are skipped. `helm` is skipped unless `helm/` or `ci.yml`
   changed. It fails closed: any detection error, or any file not on the list, runs everything.
 - Skipping uses job-level `if:`, never workflow-level `paths:`. The ruleset requires the `Tests` and `Code Quality`
@@ -95,8 +95,8 @@ build time (same commit, so identical for both tags).
 
 ## Dependencies
 
-Renovate (`renovate.json`) covers Composer, Docker and GitHub Actions (pinned by digest). The FrankenPHP base image tag
-carries two versions, `<frankenphp>-php<php minor>`, e.g. `1.14.2-php8.5`. The `regex` versioning in `renovate.json` treats
+Renovate (`renovate.json5`) covers Composer, Docker and GitHub Actions (pinned by digest). The FrankenPHP base image tag
+carries two versions, `<frankenphp>-php<php minor>`, e.g. `1.14.2-php8.5`. The `regex` versioning in `renovate.json5` treats
 the PHP minor as a compatibility suffix: Renovate bumps the FrankenPHP version and the digest (which brings PHP patch
 releases), but never the PHP minor. That is a manual change, together with `composer.json`. Dev dependencies auto-merge
 once CI is green.

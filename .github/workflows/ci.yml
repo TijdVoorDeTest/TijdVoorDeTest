@@ -57,7 +57,7 @@ jobs:
               case "$f" in
                 .github/workflows/ci.yml) app=true; helm=true ;;
                 helm/*) helm=true ;;
-                renovate.json | .github/workflows/* | docs/* | .idea/* | .coderabbit.yaml | LICENSE | *.md) ;;
+                renovate.json5 | .github/workflows/* | docs/* | .idea/* | .coderabbit.yaml | LICENSE | *.md) ;;
                 *) app=true ;;
               esac
             done <<< "$files"
