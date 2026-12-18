@@ -28,9 +28,12 @@
       groupName: "twig"
     },
     {
+      matchPackageNames: ["symfony/{/,}**"],
+      groupName: "symfony"
+    },
+    {
       // Symfony stays on its current minor (patch updates only).
       matchPackageNames: ["symfony/{/,}**"],
-      groupName: "symfony",
       matchUpdateTypes: ["major", "minor"],
       enabled: false
     },
