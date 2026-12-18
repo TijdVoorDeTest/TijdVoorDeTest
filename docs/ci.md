@@ -1,6 +1,6 @@
 # CI/CD
 
-Everything lives in `.github/workflows/ci.yml` (Dependabot and other workflows aside). One workflow, three kinds of
+Everything lives in `.github/workflows/ci.yml` (Renovate and other workflows aside). One workflow, three kinds of
 runs, chosen by the trigger.
 
 | Trigger                 | Jobs that run                                                                 | Publishes                         |
@@ -44,14 +44,14 @@ list therefore only gates `main`.
 
 ## Pull requests
 
-- `changes` lists the PR's files. If **every** file is on the skip list (docs, `.idea`, `dependabot.yml`, workflows
+- `changes` lists the PR's files. If **every** file is on the skip list (docs, `.idea`, `renovate.json`, workflows
   other than `ci.yml`), `build`, `quality` and `tests` are skipped. `helm` is skipped unless `helm/` or `ci.yml`
   changed. It fails closed: any detection error, or any file not on the list, runs everything.
 - Skipping uses job-level `if:`, never workflow-level `paths:`. The ruleset requires the `Tests` and `Code Quality`
   checks, which must still report (a skipped job counts as passing). **Do not rename those two jobs** without updating
   the ruleset.
 - A new push cancels the PR's older run.
-- PR jobs only read caches, they never write to the registry (fork and Dependabot tokens cannot push to GHCR).
+- PR jobs only read caches, they never write to the registry (fork and Renovate tokens cannot push to GHCR).
 
 ## Push to main
 
@@ -95,6 +95,8 @@ build time (same commit, so identical for both tags).
 
 ## Dependencies
 
-Dependabot (`.github/dependabot.yml`) covers Composer, Docker and GitHub Actions. The FrankenPHP base image is pinned as
-`<version>-php<minor>@sha256:...` because Dependabot cannot parse a tag like `1.13-php8.5.12`. It bumps the digest
-(PHP patch releases) and the FrankenPHP minor, but never the PHP minor. That is a manual change.
+Renovate (`renovate.json`) covers Composer, Docker and GitHub Actions (pinned by digest). The FrankenPHP base image tag
+carries two versions, `<frankenphp>-php<php minor>`, e.g. `1.14.2-php8.5`. The `regex` versioning in `renovate.json` treats
+the PHP minor as a compatibility suffix: Renovate bumps the FrankenPHP version and the digest (which brings PHP patch
+releases), but never the PHP minor. That is a manual change, together with `composer.json`. Dev dependencies auto-merge
+once CI is green.

@@ -382,7 +382,7 @@ Runs on all pushes to main and pull requests.
   `build-release` publishes artifacts. GitHub keeps one queued run per group, so a burst of merges runs the first
   and the latest commit.
 - **Path filtering**: the `changes` job lets a PR skip the heavy jobs (`build`, `quality`, `tests`) when every changed
-  file is on its skip list (docs, `.idea`, `dependabot.yml`, workflows other than `ci.yml`), and skip `helm` unless
+  file is on its skip list (docs, `.idea`, `renovate.json`, workflows other than `ci.yml`), and skip `helm` unless
   `helm/` or `ci.yml` changed. It fails closed: pushes to main, any detection error, and any file not on the list run
   everything. Skipping is done with job-level `if:` and never with workflow-level `paths:`, because the ruleset
   requires the `Tests` and `Code Quality` checks, which must still report (a skipped job counts as passing). Do not
