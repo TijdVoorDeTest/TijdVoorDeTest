@@ -2,17 +2,24 @@ when@dev:
     sentry:
         dsn: 'https://placeholder@placeholder.ingest.sentry.io/0'
         options:
-            spotlight: true
-            spotlight_url: 'http://spotlight:8969/stream'
+            spotlight: 'http://spotlight:8969/stream'
 
 when@prod:
     sentry:
         dsn: '%env(SENTRY_DSN)%'
         options:
-            # Add request headers, cookies, IP address and the authenticated user
+            # Sentry 6 collects more by default, this keeps it close to the old send_default_pii: false
             # see https://docs.sentry.io/platforms/php/data-management/data-collected/ for more info
-            # send_default_pii: true
-            enable_logs: true
+            data_collection:
+                user_info: false
+                cookies:
+                    mode: off
+                http_bodies: [incomingRequest]
+                gen_ai:
+                    inputs: false
+                    outputs: false
+                database_query_data: false
+                queues: false
             # The SDK collects the request URL itself, past the Monolog processor that redacts tokens
             before_send: Tvdt\Log\RedactSentryEvent
             before_send_transaction: Tvdt\Log\RedactSentryEvent
