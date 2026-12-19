@@ -8,6 +8,7 @@ use Doctrine\ORM\PersistentCollection;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\Clock\MockClock;
+use Tvdt\Dto\Result;
 use Tvdt\Entity\Answer;
 use Tvdt\Entity\Candidate;
 use Tvdt\Entity\GivenAnswer;
@@ -76,7 +77,7 @@ final class QuizRepositoryTest extends DatabaseTestCase
         $question->enabled = false;
         $this->entityManager->flush();
 
-        $names = array_map(static fn ($r): string => $r->name, $this->quizRepository->getScores($quiz));
+        $names = array_map(static fn (Result $r): string => $r->name, $this->quizRepository->getScores($quiz));
 
         $this->assertNotContains('Philine', $names, 'Inactive candidate must not be scored');
         foreach ($this->quizRepository->getScores($quiz) as $result) {
