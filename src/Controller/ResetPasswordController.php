@@ -9,6 +9,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\RateLimit;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -34,6 +35,7 @@ final class ResetPasswordController extends AbstractController
         private readonly UserPasswordHasherInterface $passwordHasher,
     ) {}
 
+    #[RateLimit('password_reset', methods: 'POST')]
     #[Route('/reset-password', name: 'tvdt_forgot_password_request')]
     public function request(Request $request): Response
     {

@@ -8,13 +8,11 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
+use Symfony\Component\HttpKernel\Attribute\RateLimit;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -39,10 +37,9 @@ final class RegistrationController extends AbstractController
         private readonly array $enabledLocales,
         #[Autowire(param: 'kernel.default_locale')]
         private readonly string $defaultLocale,
-        #[Target('registration')]
-        private readonly RateLimiterFactoryInterface $registrationLimiter,
     ) {}
 
+    #[RateLimit('registration', methods: 'POST')]
     #[Route('/register', name: 'tvdt_register')]
     public function register(
         Request $request,
@@ -56,10 +53,6 @@ final class RegistrationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
-            $limit = $this->registrationLimiter->create($request->getClientIp() ?? 'unknown')->consume();
-            if (!$limit->isAccepted()) {
-                throw new TooManyRequestsHttpException(max(1, $limit->getRetryAfter()->getTimestamp() - time()));
-            }
         }
 
         if ($form->isSubmitted() && $form->isValid()) {

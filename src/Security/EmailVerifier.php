@@ -7,9 +7,11 @@ namespace Tvdt\Security;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
 use Tvdt\Entity\User;
@@ -22,11 +24,19 @@ readonly class EmailVerifier
         private EntityManagerInterface $entityManager,
         private TranslatorInterface $translator,
         private LoggerInterface $logger,
+        #[Target('email_confirmation')]
+        private RateLimiterFactoryInterface $emailConfirmationLimiter,
     ) {}
 
-    /** Sends the standard confirmation email to the user. Returns false (and logs) on transport errors. */
+    /** Sends the standard confirmation email to the user. Returns false (and logs) when throttled or on transport errors. */
     public function sendDefaultConfirmation(User $user): bool
     {
+        if (!$this->emailConfirmationLimiter->create($user->id->toRfc4122())->consume()->isAccepted()) {
+            $this->logger->warning('Confirmation email throttled', ['user' => $user->id->toRfc4122()]);
+
+            return false;
+        }
+
         try {
             $this->sendEmailConfirmation('tvdt_verify_email', $user,
                 new TemplatedEmail()

@@ -9,6 +9,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
 use Tvdt\Controller\ResetPasswordController;
 use Tvdt\Entity\User;
@@ -16,6 +17,36 @@ use Tvdt\Entity\User;
 #[CoversClass(ResetPasswordController::class)]
 final class ResetPasswordControllerTest extends AbstractControllerWebTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The limiter's cache outlives individual tests, so reset it to keep the attempt count deterministic.
+        $limiterFactory = self::getContainer()->get('limiter.password_reset');
+        $this->assertInstanceOf(RateLimiterFactory::class, $limiterFactory);
+        $limiterFactory->create('127.0.0.1~/reset-password')->reset();
+    }
+
+    public function testRequestIsThrottledAfterTooManyAttempts(): void
+    {
+        for ($i = 0; $i < 3; ++$i) {
+            $this->client->request(Request::METHOD_GET, '/reset-password');
+            $form = $this->client->getCrawler()->filter('form[name="reset_password_request_form"]')->form([
+                'reset_password_request_form[email]' => "unknown-{$i}@example.org",
+            ]);
+            $this->client->submit($form);
+            $this->assertResponseRedirects('/reset-password/check-email');
+        }
+
+        $this->client->request(Request::METHOD_GET, '/reset-password');
+        $form = $this->client->getCrawler()->filter('form[name="reset_password_request_form"]')->form([
+            'reset_password_request_form[email]' => 'unknown-3@example.org',
+        ]);
+        $this->client->submit($form);
+
+        self::assertResponseStatusCodeSame(429);
+    }
+
     public function testRequestPageLoads(): void
     {
         $this->client->request(Request::METHOD_GET, '/reset-password');
