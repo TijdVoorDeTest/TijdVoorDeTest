@@ -28,6 +28,17 @@ framework:
             policy: sliding_window
             limit: 5
             interval: '1 hour'
+        # Throttles password-reset requests per client IP, so distributed abuse of the
+        # outbound mailer is slowed (the reset bundle already throttles per user).
+        password_reset:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+        # Caps confirmation emails per user (registration, email change, resend button).
+        email_confirmation:
+            policy: sliding_window
+            limit: 3
+            interval: '1 hour'
     exceptions:
         # Bot noise, kept below the warning level that reaches stderr and Sentry
         Symfony\Component\HttpKernel\Exception\NotFoundHttpException:
@@ -47,4 +58,8 @@ when@test:
             season_code:
                 limit: 3
             registration:
+                limit: 3
+            password_reset:
+                limit: 3
+            email_confirmation:
                 limit: 3
