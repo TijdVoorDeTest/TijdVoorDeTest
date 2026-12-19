@@ -38,6 +38,75 @@ final class QuizRepositoryTest extends DatabaseTestCase
         $this->assertEmpty($givenAnswerRepository->findBy(['quiz' => $quiz]));
     }
 
+    public function testClearQuizDeactivatesTheActiveQuiz(): void
+    {
+        $krtekSeason = $this->getSeasonByCode('krtek');
+        $quiz = $krtekSeason->activeQuiz;
+        $this->assertInstanceOf(Quiz::class, $quiz);
+
+        $this->quizRepository->clearQuiz($quiz);
+
+        $this->entityManager->refresh($krtekSeason);
+        $this->assertNotInstanceOf(Quiz::class, $krtekSeason->activeQuiz);
+    }
+
+    public function testScoresIgnoreDisabledQuestionsAndInactiveCandidates(): void
+    {
+        $clock = new MockClock('2025-11-01 16:00:00');
+        $krtekSeason = $this->getSeasonByCode('krtek');
+        $iris = $this->getCandidateBySeasonAndName($krtekSeason, 'Iris');
+        $philine = $this->getCandidateBySeasonAndName($krtekSeason, 'Philine');
+        $quiz = $krtekSeason->activeQuiz;
+        $this->assertInstanceOf(Quiz::class, $quiz);
+
+        $irisData = new QuizCandidate($quiz, $iris);
+        $irisData->started = $clock->now();
+        $philineData = new QuizCandidate($quiz, $philine);
+        $philineData->started = $clock->now();
+        $philineData->active = false;
+        $this->entityManager->persist($irisData);
+        $this->entityManager->persist($philineData);
+
+        [$disabledQuestion, $enabledQuestion] = $quiz->questions->slice(0, 2);
+        $disabledQuestion->enabled = false;
+        foreach ([$disabledQuestion, $enabledQuestion] as $question) {
+            $rightAnswer = $question->answers->filter(static fn (Answer $a): bool => $a->isRightAnswer)->first();
+            $this->assertInstanceOf(Answer::class, $rightAnswer);
+            $this->entityManager->persist(new GivenAnswer($iris, $quiz, $rightAnswer));
+            $this->entityManager->persist(new GivenAnswer($philine, $quiz, $rightAnswer));
+        }
+
+        $this->entityManager->flush();
+
+        $scores = $this->quizRepository->getScores($quiz);
+
+        $this->assertCount(1, $scores, 'Only the active candidate is scored');
+        $this->assertSame('Iris', $scores[0]->name);
+        $this->assertSame(1, $scores[0]->correct, 'Only the enabled question counts');
+    }
+
+    public function testGivenAnswersCountIgnoresDisabledQuestions(): void
+    {
+        $krtekSeason = $this->getSeasonByCode('krtek');
+        $iris = $this->getCandidateBySeasonAndName($krtekSeason, 'Iris');
+        $quiz = $krtekSeason->activeQuiz;
+        $this->assertInstanceOf(Quiz::class, $quiz);
+
+        [$disabledQuestion, $enabledQuestion] = $quiz->questions->slice(0, 2);
+        $disabledQuestion->enabled = false;
+        foreach ([$disabledQuestion, $enabledQuestion] as $question) {
+            $answer = $question->answers->first();
+            $this->assertInstanceOf(Answer::class, $answer);
+            $this->entityManager->persist(new GivenAnswer($iris, $quiz, $answer));
+        }
+
+        $this->entityManager->flush();
+
+        $counts = $this->quizRepository->getGivenAnswersCountPerCandidate($quiz);
+
+        $this->assertSame(1, $counts[$iris->id->toString()]);
+    }
+
     public function testDeleteQuiz(): void
     {
         $krtekSeason = $this->getSeasonByCode('krtek');

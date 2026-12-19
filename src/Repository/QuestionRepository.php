@@ -42,6 +42,7 @@ class QuestionRepository extends ServiceEntityRepository
                 and q1.quiz = :quiz
             )
             and qz = :quiz
+            and q.enabled = true
             order by q.ordering
             DQL)
             ->setMaxResults(1)

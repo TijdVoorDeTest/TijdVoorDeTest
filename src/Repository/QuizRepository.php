@@ -81,6 +81,13 @@ class QuizRepository extends ServiceEntityRepository
                 ->execute();
 
             $em->createQuery(<<<DQL
+                update Tvdt\Entity\Season s set s.activeQuiz = null
+                where s.activeQuiz = :quiz
+                DQL)
+                ->setParameter('quiz', $quiz)
+                ->execute();
+
+            $em->createQuery(<<<DQL
                 update Tvdt\Entity\Quiz q set q.finalizedAt = null
                 where q = :quiz
                 DQL)
@@ -125,8 +132,10 @@ class QuizRepository extends ServiceEntityRepository
             from Tvdt\Entity\Candidate c
             join c.givenAnswers ga
             join ga.answer a
+            join a.question aq
             join c.quizData qd
             where qd.quiz = :quiz and ga.quiz = :quiz and qd.started is not null
+                and qd.active = true and aq.enabled = true
             group by ga.quiz, c.id, qd.id
             order by score desc, max(ga.created) - qd.started asc
             DQL
@@ -242,6 +251,7 @@ class QuizRepository extends ServiceEntityRepository
             select c.id as candidateId, count(ga.id) as answerCount
             from Tvdt\Entity\Candidate c
             left join c.givenAnswers ga with ga.quiz = :quiz
+                and ga.answer in (select ea from Tvdt\Entity\Answer ea join ea.question eq where eq.enabled = true)
             where c.season = :season
             group by c.id
             DQL
