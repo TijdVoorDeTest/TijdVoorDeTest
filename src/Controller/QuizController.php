@@ -32,7 +32,15 @@ use Tvdt\Repository\SeasonRepository;
 #[AsController]
 final class QuizController extends AbstractController
 {
-    public function __construct(private readonly TranslatorInterface $translator, private readonly EntityManagerInterface $entityManager, private readonly SeasonRepository $seasonRepository, private readonly CandidateRepository $candidateRepository, private readonly QuestionRepository $questionRepository, private readonly AnswerRepository $answerRepository, private readonly QuizCandidateRepository $quizCandidateRepository) {}
+    public function __construct(
+        private readonly TranslatorInterface $translator,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly SeasonRepository $seasonRepository,
+        private readonly CandidateRepository $candidateRepository,
+        private readonly QuestionRepository $questionRepository,
+        private readonly AnswerRepository $answerRepository,
+        private readonly QuizCandidateRepository $quizCandidateRepository,
+    ) {}
 
     #[RateLimit('season_code', methods: 'POST')]
     #[Route(path: '/', name: 'tvdt_quiz_select_season', methods: ['GET', 'POST'])]

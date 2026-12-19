@@ -9,6 +9,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Safe\DateTimeImmutable;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Tvdt\Controller\Molshoop\SettingsController;
 use Tvdt\DataFixtures\TestFixtures;
 use Tvdt\Entity\Quiz;
@@ -25,6 +26,14 @@ final class SettingsControllerTest extends AbstractControllerWebTestCase
         parent::setUp();
 
         $this->loginAs('test@example.org');
+
+        // The limiter's cache outlives individual tests and test runs, so reset this user's
+        // confirmation email bucket to keep the send count deterministic.
+        $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => 'test@example.org']);
+        $this->assertInstanceOf(User::class, $user);
+        $limiterFactory = self::getContainer()->get('limiter.email_confirmation');
+        $this->assertInstanceOf(RateLimiterFactory::class, $limiterFactory);
+        $limiterFactory->create($user->id->toRfc4122())->reset();
     }
 
     private function getCsrfTokenFromSettings(string $formActionContains): string
