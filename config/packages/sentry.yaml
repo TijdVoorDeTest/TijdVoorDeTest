@@ -35,9 +35,9 @@ when@prod:
         handlers:
             sentry_logs:
                 type: service
-                id: Sentry\SentryBundle\Monolog\LogsHandler
+                id: Sentry\Monolog\LogsHandler
 
     services:
-        Sentry\SentryBundle\Monolog\LogsHandler:
+        Sentry\Monolog\LogsHandler:
             arguments:
                 - !php/enum Monolog\Level::Warning

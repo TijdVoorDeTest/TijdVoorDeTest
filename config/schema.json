@@ -10626,11 +10626,6 @@
                         "default": false,
                         "description": "EXPERIMENT: automatically push a Sentry handler onto every Monolog channel (requires MonologBundle)."
                     },
-                    "logger": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": null,
-                        "description": "The service ID of the PSR-3 logger used to log messages coming from the SDK client. Be aware that setting the same logger of the application may create a circular loop when an event fails to be sent."
-                    },
                     "options": {
                         "$ref": "#/$defs/types/object_null_or_true",
                         "properties": {
@@ -10663,9 +10658,6 @@
                                 "minimum": 0,
                                 "maximum": 1,
                                 "description": "The sampling factor to apply to events. A value of 0 will deny sending any event, and a value of 1 will send all events."
-                            },
-                            "enable_tracing": {
-                                "$ref": "#/$defs/types/boolean"
                             },
                             "traces_sample_rate": {
                                 "$ref": "#/$defs/types/number",
@@ -10705,8 +10697,8 @@
                                 ],
                                 "description": "Whether the continuous profiler is started and stopped manually (\"manual\") or runs while a sampled transaction is active (\"trace\")."
                             },
-                            "enable_logs": {
-                                "$ref": "#/$defs/types/boolean"
+                            "profiler_factory": {
+                                "$ref": "#/$defs/types/scalar"
                             },
                             "log_flush_threshold": {
                                 "$ref": "#/$defs/types/variable",
@@ -10716,32 +10708,20 @@
                                 "$ref": "#/$defs/types/variable",
                                 "default": null
                             },
-                            "enable_metrics": {
-                                "$ref": "#/$defs/types/boolean",
-                                "default": true
-                            },
                             "attach_stacktrace": {
                                 "$ref": "#/$defs/types/boolean"
-                            },
-                            "attach_metric_code_locations": {
-                                "$ref": "#/$defs/types/boolean"
-                            },
-                            "context_lines": {
-                                "$ref": "#/$defs/types/integer",
-                                "minimum": 0
                             },
                             "environment": {
                                 "$ref": "#/$defs/types/scalar",
                                 "default": "%kernel.environment%"
                             },
                             "logger": {
-                                "$ref": "#/$defs/types/scalar"
+                                "$ref": "#/$defs/types/scalar",
+                                "description": "The service ID of the PSR-3 logger used to log messages coming from the SDK client. Be aware that setting the same logger of the application may create a circular loop when an event fails to be sent."
                             },
                             "spotlight": {
-                                "$ref": "#/$defs/types/boolean"
-                            },
-                            "spotlight_url": {
-                                "$ref": "#/$defs/types/scalar"
+                                "$ref": "#/$defs/types/scalar",
+                                "description": "Whether to send the events to Spotlight, or the URL of the Spotlight sidecar to send them to."
                             },
                             "release": {
                                 "$ref": "#/$defs/types/scalar",
@@ -10761,7 +10741,18 @@
                             },
                             "trace_ignore_status_codes": {
                                 "$ref": "#/$defs/types/variable",
-                                "description": "The HTTP status codes of incoming requests whose transactions are not sent. Each entry is either a single status code (e.g. 404) or an inclusive range (e.g. [500, 599])."
+                                "default": [
+                                    301,
+                                    [
+                                        305,
+                                        399
+                                    ],
+                                    [
+                                        401,
+                                        404
+                                    ]
+                                ],
+                                "description": "The HTTP status codes of incoming requests whose transactions are not sent. Each entry is either a single status code (e.g. 404) or an inclusive range (e.g. [500, 599]). Set it to an empty list to send the transactions of all status codes."
                             },
                             "before_send": {
                                 "$ref": "#/$defs/types/scalar"
@@ -10770,9 +10761,6 @@
                                 "$ref": "#/$defs/types/scalar"
                             },
                             "before_send_check_in": {
-                                "$ref": "#/$defs/types/scalar"
-                            },
-                            "before_send_metrics": {
                                 "$ref": "#/$defs/types/scalar"
                             },
                             "before_send_log": {
@@ -10803,6 +10791,10 @@
                             "max_breadth": {
                                 "$ref": "#/$defs/types/variable"
                             },
+                            "max_value_length": {
+                                "$ref": "#/$defs/types/variable",
+                                "description": "The maximum length of serialized string values in characters. Set a positive integer or null for no limit."
+                            },
                             "send_client_reports": {
                                 "$ref": "#/$defs/types/boolean"
                             },
@@ -10820,16 +10812,9 @@
                             "in_app_include": {
                                 "$ref": "#/$defs/types/variable"
                             },
-                            "send_default_pii": {
-                                "$ref": "#/$defs/types/boolean"
-                            },
                             "data_collection": {
                                 "$ref": "#/$defs/types/variable",
-                                "description": "Opts into the data collection options, which replace legacy options such as \"send_default_pii\". An empty array applies the default of every option, null keeps the legacy options even if an earlier config file opted in."
-                            },
-                            "max_value_length": {
-                                "$ref": "#/$defs/types/integer",
-                                "minimum": 0
+                                "description": "Configures the data that is collected automatically. An empty array or null applies the default of every option, null does so even if an earlier config file set some of them."
                             },
                             "transport": {
                                 "$ref": "#/$defs/types/scalar"
@@ -10862,6 +10847,9 @@
                             "http_compression": {
                                 "$ref": "#/$defs/types/boolean"
                             },
+                            "http_enable_curl_share_handle": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
                             "capture_silenced_errors": {
                                 "$ref": "#/$defs/types/boolean"
                             },
@@ -10869,7 +10857,6 @@
                                 "anyOf": [
                                     {
                                         "enum": [
-                                            "none",
                                             "never",
                                             "small",
                                             "medium",
@@ -10928,7 +10915,18 @@
                                     },
                                     {
                                         "$ref": "#/$defs/types/variable",
-                                        "description": "The HTTP status codes of incoming requests whose transactions are not sent. Each entry is either a single status code (e.g. 404) or an inclusive range (e.g. [500, 599])."
+                                        "default": [
+                                            301,
+                                            [
+                                                305,
+                                                399
+                                            ],
+                                            [
+                                                401,
+                                                404
+                                            ]
+                                        ],
+                                        "description": "The HTTP status codes of incoming requests whose transactions are not sent. Each entry is either a single status code (e.g. 404) or an inclusive range (e.g. [500, 599]). Set it to an empty list to send the transactions of all status codes."
                                     }
                                 ]
                             },
@@ -10953,12 +10951,21 @@
                             "prefixes": [],
                             "log_flush_threshold": null,
                             "metric_flush_threshold": null,
-                            "enable_metrics": true,
                             "environment": "%kernel.environment%",
                             "release": "%env(default::SENTRY_RELEASE)%",
                             "ignore_exceptions": [],
                             "ignore_transactions": [],
-                            "trace_ignore_status_codes": [],
+                            "trace_ignore_status_codes": [
+                                301,
+                                [
+                                    305,
+                                    399
+                                ],
+                                [
+                                    401,
+                                    404
+                                ]
+                            ],
                             "tags": [],
                             "in_app_exclude": [
                                 "%kernel.cache_dir%",
@@ -10982,13 +10989,9 @@
                                         "$ref": "#/$defs/types/boolean",
                                         "default": true
                                     },
-                                    "isolate_breadcrumbs_by_message": {
-                                        "$ref": "#/$defs/types/boolean",
-                                        "default": false
-                                    },
                                     "isolate_context_by_message": {
                                         "$ref": "#/$defs/types/boolean",
-                                        "default": false
+                                        "default": true
                                     }
                                 },
                                 "additionalProperties": false
@@ -11002,9 +11005,65 @@
                         "default": {
                             "enabled": false,
                             "capture_soft_fails": true,
-                            "isolate_breadcrumbs_by_message": false,
-                            "isolate_context_by_message": false
+                            "isolate_context_by_message": true
                         }
+                    },
+                    "scheduler": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "excluded_messages": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/array_null_or_true",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/object_null_or_true",
+                                                "additionalProperties": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            }
+                                        ],
+                                        "description": "Message classes, commands, service calls or monitor slugs that are not monitored. Values wrapped in slashes are regular expressions."
+                                    }
+                                },
+                                "patternProperties": {
+                                    "^excluded_message$": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/scalar"
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/array_null_or_true",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "description": "Message classes, commands, service calls or monitor slugs that are not monitored. Values wrapped in slashes are regular expressions."
+                                            }
+                                        ]
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "excluded_messages": []
+                        },
+                        "description": "Sends cron check-ins for every recurring message of the Symfony Scheduler."
                     },
                     "tracing": {
                         "anyOf": [
