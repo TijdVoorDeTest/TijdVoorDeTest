@@ -192,6 +192,8 @@ class QuizController extends AbstractController
             throw new BadRequestHttpException('Invalid quiz or question');
         }
 
+        $this->denyAccessUnlessGranted(SeasonVoter::MODIFY_QUIZ_CONTENT, $quiz);
+
         $candidateAnswers = $request->request->all('candidate_answer');
 
         // Clear existing candidate-answer associations for this question

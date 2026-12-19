@@ -150,7 +150,7 @@ final class QuizControllerTest extends AbstractControllerWebTestCase
 
     public function testSaveCandidateAnswersPersistsSelection(): void
     {
-        $quiz = $this->getQuizByName('Quiz 1');
+        $quiz = $this->getQuizByName('Quiz 3');
         $question = $quiz->questions->first();
         $this->assertInstanceOf(Question::class, $question);
         $answer = $question->answers->first();
@@ -177,6 +177,31 @@ final class QuizControllerTest extends AbstractControllerWebTestCase
         $this->assertTrue($savedAnswer->candidates->exists(
             static fn (int $key, Candidate $c): bool => $c->id->equals($candidate->id),
         ));
+    }
+
+    public function testSaveCandidateAnswersRejectedWhenQuizIsLocked(): void
+    {
+        $quiz = $this->getQuizByName('Quiz 1');
+        $question = $quiz->questions->first();
+        $this->assertInstanceOf(Question::class, $question);
+        $answer = $question->answers->first();
+        $this->assertInstanceOf(Answer::class, $answer);
+        $candidate = $this->getCandidate('Tom');
+
+        $url = \sprintf('/molshoop/season/krtek/quiz/%s/candidates/%s', $quiz->id, $question->id);
+        $this->client->request(Request::METHOD_GET, $url);
+        $token = $this->getCsrfTokenFromCurrentPage('/candidates/');
+
+        $this->client->request(Request::METHOD_POST, $url, [
+            '_token' => $token,
+            'candidate_answer' => [(string) $candidate->id => [(string) $answer->id]],
+        ]);
+
+        self::assertResponseStatusCodeSame(403);
+        $this->entityManager->clear();
+        $saved = $this->entityManager->getRepository(Answer::class)->find($answer->id);
+        $this->assertInstanceOf(Answer::class, $saved);
+        $this->assertFalse($saved->candidates->exists(static fn (int $key, Candidate $c): bool => $c->id->equals($candidate->id)));
     }
 
     public function testEnableQuizRejectsQuizFromAnotherSeason(): void

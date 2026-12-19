@@ -38,6 +38,52 @@ final class QuizRepositoryTest extends DatabaseTestCase
         $this->assertEmpty($givenAnswerRepository->findBy(['quiz' => $quiz]));
     }
 
+    public function testClearQuizDeactivatesTheActiveQuiz(): void
+    {
+        $krtekSeason = $this->getSeasonByCode('krtek');
+        $quiz = $krtekSeason->activeQuiz;
+        $this->assertInstanceOf(Quiz::class, $quiz);
+
+        $this->quizRepository->clearQuiz($quiz);
+
+        $this->entityManager->refresh($krtekSeason);
+        $this->assertNotInstanceOf(Quiz::class, $krtekSeason->activeQuiz);
+    }
+
+    public function testScoresIgnoreDisabledQuestionsAndInactiveCandidates(): void
+    {
+        $clock = new MockClock('2025-11-01 16:00:00');
+        $krtekSeason = $this->getSeasonByCode('krtek');
+        $iris = $this->getCandidateBySeasonAndName($krtekSeason, 'Iris');
+        $philine = $this->getCandidateBySeasonAndName($krtekSeason, 'Philine');
+        $quiz = $krtekSeason->activeQuiz;
+        $this->assertInstanceOf(Quiz::class, $quiz);
+
+        $irisData = new QuizCandidate($quiz, $iris);
+        $irisData->started = $clock->now();
+        $philineData = new QuizCandidate($quiz, $philine);
+        $philineData->started = $clock->now();
+        $philineData->active = false;
+        $this->entityManager->persist($irisData);
+        $this->entityManager->persist($philineData);
+
+        $question = $quiz->questions->first();
+        $this->assertInstanceOf(Question::class, $question);
+        $rightAnswer = $question->answers->filter(static fn (Answer $a): bool => $a->isRightAnswer)->first();
+        $this->assertInstanceOf(Answer::class, $rightAnswer);
+        $this->entityManager->persist(new GivenAnswer($iris, $quiz, $rightAnswer));
+        $this->entityManager->persist(new GivenAnswer($philine, $quiz, $rightAnswer));
+        $question->enabled = false;
+        $this->entityManager->flush();
+
+        $names = array_map(static fn ($r): string => $r->name, $this->quizRepository->getScores($quiz));
+
+        $this->assertNotContains('Philine', $names, 'Inactive candidate must not be scored');
+        foreach ($this->quizRepository->getScores($quiz) as $result) {
+            $this->assertEqualsWithDelta(0.0, (float) $result->correct, \PHP_FLOAT_EPSILON, 'Disabled question must not count');
+        }
+    }
+
     public function testDeleteQuiz(): void
     {
         $krtekSeason = $this->getSeasonByCode('krtek');

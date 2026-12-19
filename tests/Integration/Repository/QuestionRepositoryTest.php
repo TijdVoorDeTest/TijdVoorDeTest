@@ -61,6 +61,22 @@ final class QuestionRepositoryTest extends DatabaseTestCase
         $this->assertNotInstanceOf(Question::class, $question);
     }
 
+    public function testFindNextQuestionSkipsDisabledQuestions(): void
+    {
+        $krtekSeason = $this->getSeasonByCode('krtek');
+        $candidate = $this->getCandidateBySeasonAndName($krtekSeason, 'Tom');
+
+        $first = $this->questionRepository->findNextQuestionForCandidate($candidate);
+        $this->assertInstanceOf(Question::class, $first);
+        $first->enabled = false;
+        $this->entityManager->flush();
+
+        $next = $this->questionRepository->findNextQuestionForCandidate($candidate);
+
+        $this->assertInstanceOf(Question::class, $next);
+        $this->assertNotSame($first, $next);
+    }
+
     public function testFindNextQuestionWithNoActiveQuizReturnsNull(): void
     {
         $krtekSeason = $this->getSeasonByCode('krtek');
