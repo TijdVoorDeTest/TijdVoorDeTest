@@ -21,9 +21,9 @@ final class RegistrationControllerTest extends AbstractControllerWebTestCase
         // to keep the attempt count deterministic.
         $limiterFactory = self::getContainer()->get('limiter.registration');
         $this->assertInstanceOf(RateLimiterFactory::class, $limiterFactory);
-        $limiterFactory->create('127.0.0.1')->reset();
-        $limiterFactory->create('203.0.113.9')->reset();
-        $limiterFactory->create('203.0.113.10')->reset();
+        $limiterFactory->create('127.0.0.1~/register')->reset();
+        $limiterFactory->create('203.0.113.9~/register')->reset();
+        $limiterFactory->create('203.0.113.10~/register')->reset();
     }
 
     public function testRegisterPageLoadsWhenNotAuthenticated(): void

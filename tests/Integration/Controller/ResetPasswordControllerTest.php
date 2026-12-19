@@ -24,7 +24,7 @@ final class ResetPasswordControllerTest extends AbstractControllerWebTestCase
         // The limiter's cache outlives individual tests, so reset it to keep the attempt count deterministic.
         $limiterFactory = self::getContainer()->get('limiter.password_reset');
         $this->assertInstanceOf(RateLimiterFactory::class, $limiterFactory);
-        $limiterFactory->create('127.0.0.1')->reset();
+        $limiterFactory->create('127.0.0.1~/reset-password')->reset();
     }
 
     public function testRequestIsThrottledAfterTooManyAttempts(): void
