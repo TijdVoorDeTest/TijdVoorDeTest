@@ -311,6 +311,7 @@ Theme: Thema
 'This quiz can no longer be altered': 'Deze test kan niet meer aangepast worden'
 'This quiz has already been filled in and can no longer be altered': 'Deze quiz is al ingevuld en kan niet meer worden gewijzigd'
 'This quiz has no questions yet': 'Deze test heeft nog geen vragen'
+'This quiz is locked, so the answer mapping can no longer be changed.': 'Deze test is vergrendeld, dus de koppeling van antwoorden kan niet meer worden gewijzigd.'
 'This removes this season, along with all its tests and candidate answers.': 'Hiermee verdwijnt dit seizoen, samen met alle tests en antwoorden van kandidaten.'
 'This user is already an owner of this season': 'Deze gebruiker is al eigenaar van dit seizoen'
 'This user is not an owner of this season': 'Deze gebruiker is geen eigenaar van dit seizoen'

@@ -251,6 +251,7 @@ class QuizRepository extends ServiceEntityRepository
             select c.id as candidateId, count(ga.id) as answerCount
             from Tvdt\Entity\Candidate c
             left join c.givenAnswers ga with ga.quiz = :quiz
+                and ga.answer in (select ea from Tvdt\Entity\Answer ea join ea.question eq where eq.enabled = true)
             where c.season = :season
             group by c.id
             DQL

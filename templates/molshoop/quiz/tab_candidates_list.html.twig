@@ -11,6 +11,7 @@
         </tr>
     </thead>
     <tbody>
+        {% set enabled_question_count = quiz.questions|filter(q => q.enabled)|length %}
         {% for data in candidateData %}
             {% set candidate = data.candidate %}
             {% set quiz_candidate = data.quizCandidate %}
@@ -20,10 +21,10 @@
                 <td>{{ candidate.name }}</td>
                 <td>
                     {% if quiz_candidate and quiz_candidate.started %}
-                        {% if given_answers_count >= quiz.questions|length %}
+                        {% if given_answers_count >= enabled_question_count %}
                             <span class="badge text-bg-success">{{ 'Completed'|trans }}</span>
                         {% else %}
-                            <span class="badge text-bg-warning">{{ 'In Progress'|trans }} ({{ given_answers_count }}/{{ quiz.questions|length }})</span>
+                            <span class="badge text-bg-warning">{{ 'In Progress'|trans }} ({{ given_answers_count }}/{{ enabled_question_count }})</span>
                         {% endif %}
                     {% else %}
                         <span class="badge text-bg-secondary">{{ 'Not Started'|trans }}</span>

@@ -8,7 +8,6 @@ use Doctrine\ORM\PersistentCollection;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\Clock\MockClock;
-use Tvdt\Dto\Result;
 use Tvdt\Entity\Answer;
 use Tvdt\Entity\Candidate;
 use Tvdt\Entity\GivenAnswer;
@@ -68,21 +67,44 @@ final class QuizRepositoryTest extends DatabaseTestCase
         $this->entityManager->persist($irisData);
         $this->entityManager->persist($philineData);
 
-        $question = $quiz->questions->first();
-        $this->assertInstanceOf(Question::class, $question);
-        $rightAnswer = $question->answers->filter(static fn (Answer $a): bool => $a->isRightAnswer)->first();
-        $this->assertInstanceOf(Answer::class, $rightAnswer);
-        $this->entityManager->persist(new GivenAnswer($iris, $quiz, $rightAnswer));
-        $this->entityManager->persist(new GivenAnswer($philine, $quiz, $rightAnswer));
-        $question->enabled = false;
+        [$disabledQuestion, $enabledQuestion] = $quiz->questions->slice(0, 2);
+        $disabledQuestion->enabled = false;
+        foreach ([$disabledQuestion, $enabledQuestion] as $question) {
+            $rightAnswer = $question->answers->filter(static fn (Answer $a): bool => $a->isRightAnswer)->first();
+            $this->assertInstanceOf(Answer::class, $rightAnswer);
+            $this->entityManager->persist(new GivenAnswer($iris, $quiz, $rightAnswer));
+            $this->entityManager->persist(new GivenAnswer($philine, $quiz, $rightAnswer));
+        }
+
         $this->entityManager->flush();
 
-        $names = array_map(static fn (Result $r): string => $r->name, $this->quizRepository->getScores($quiz));
+        $scores = $this->quizRepository->getScores($quiz);
 
-        $this->assertNotContains('Philine', $names, 'Inactive candidate must not be scored');
-        foreach ($this->quizRepository->getScores($quiz) as $result) {
-            $this->assertEqualsWithDelta(0.0, (float) $result->correct, \PHP_FLOAT_EPSILON, 'Disabled question must not count');
+        $this->assertCount(1, $scores, 'Only the active candidate is scored');
+        $this->assertSame('Iris', $scores[0]->name);
+        $this->assertSame(1, $scores[0]->correct, 'Only the enabled question counts');
+    }
+
+    public function testGivenAnswersCountIgnoresDisabledQuestions(): void
+    {
+        $krtekSeason = $this->getSeasonByCode('krtek');
+        $iris = $this->getCandidateBySeasonAndName($krtekSeason, 'Iris');
+        $quiz = $krtekSeason->activeQuiz;
+        $this->assertInstanceOf(Quiz::class, $quiz);
+
+        [$disabledQuestion, $enabledQuestion] = $quiz->questions->slice(0, 2);
+        $disabledQuestion->enabled = false;
+        foreach ([$disabledQuestion, $enabledQuestion] as $question) {
+            $answer = $question->answers->first();
+            $this->assertInstanceOf(Answer::class, $answer);
+            $this->entityManager->persist(new GivenAnswer($iris, $quiz, $answer));
         }
+
+        $this->entityManager->flush();
+
+        $counts = $this->quizRepository->getGivenAnswersCountPerCandidate($quiz);
+
+        $this->assertSame(1, $counts[$iris->id->toString()]);
     }
 
     public function testDeleteQuiz(): void
