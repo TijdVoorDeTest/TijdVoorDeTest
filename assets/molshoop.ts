@@ -41,3 +41,12 @@ syncFeedbackTheme();
 new MutationObserver(syncFeedbackTheme).observe(document.documentElement, {
     attributeFilter: ['data-bs-theme'],
 });
+
+// Turbo swaps <body> on navigation, which drops the widget's host element. Re-attach the same
+// element (it keeps its shadow root and open form state) to the new body.
+const feedbackHost = document.getElementById('sentry-feedback');
+document.addEventListener('turbo:render', () => {
+    if (feedbackHost && !document.body.contains(feedbackHost)) {
+        document.body.appendChild(feedbackHost);
+    }
+});
