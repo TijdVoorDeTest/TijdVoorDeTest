@@ -1,0 +1,12 @@
+{% extends 'molshoop/base.html.twig' %}
+
+{% block page_title %}{{ 'Privacy statement'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="mt-3">
+        {{ include([
+            'privacy/' ~ app.request.locale ~ '.html.twig',
+            'privacy/nl.html.twig',
+        ]) }}
+    </div>
+{% endblock %}
