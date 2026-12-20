@@ -27,7 +27,7 @@ export function initSentry(integrations: Integrations = []): void {
         ignoreErrors: ['NetworkError when attempting to fetch resource.'],
     });
 
-    // Only the id, never the email address. Feedback form users can type an email themselves.
+    // Only the id, never the email address. The feedback form prefills the email itself, see molshoop.ts.
     if (userId) {
         Sentry.setUser({ id: userId });
     }
