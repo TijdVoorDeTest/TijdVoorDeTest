@@ -40,6 +40,7 @@ Auto: Automatisch
 Back: Terug
 'Back to login': 'Terug naar inloggen'
 Blue: Blauw
+'By creating an account you agree to the {terms} and the {privacy}.': 'Door een account aan te maken ga je akkoord met de {terms} en de {privacy}.'
 Cancel: Annuleren
 Candidate: Kandidaat
 'Candidate Status': Kandidaatstatus
@@ -201,6 +202,7 @@ Penalty: Straftijd
 'Prepare Elimination': 'Bereid eliminatie voor'
 'Press to continue': 'Druk om door te gaan'
 Previous: Vorige
+'Privacy statement': Privacyverklaring
 Question: Vraag
 'Question added to quiz {quiz}': 'Vraag toegevoegd aan test {quiz}'
 'Question added to the question bank': 'Vraag toegevoegd aan de vragenbank'
@@ -246,7 +248,7 @@ Rename: Hernoemen
 'Rename quiz': 'Test hernoemen'
 'Rename season': 'Seizoen hernoemen'
 'Repeat Password': 'Herhaal wachtwoord'
-'Report feedback': 'Feedback melden'
+'Report feedback': 'Feedback geven'
 'Resend confirmation email': 'Bevestigingsmail opnieuw versturen'
 'Reset password': 'Wachtwoord resetten'
 'Reset progress': 'Voortgang resetten'
@@ -282,6 +284,7 @@ Soon™: Soon™
 Status: Status
 Submit: Verstuur
 'Sync latest changes to this quiz': 'Laatste wijzigingen synchroniseren naar deze quiz'
+'Terms of use': 'Algemene voorwaarden'
 'Thank you for your report!': 'Bedankt voor je feedback!'
 'The candidate name must be between 1 and 16 characters': 'De naam van de kandidaat moet tussen de 1 en 16 tekens zijn'
 'The confirmation email could not be sent. Please try again later.': 'De bevestigingsmail kon niet worden verzonden. Probeer het later opnieuw.'
@@ -347,6 +350,8 @@ Yellow: Geel
 'Your password reset request': 'Verzoek tot wachtwoordreset'
 correct: goed
 delete: verwijderen
+'privacy statement': privacyverklaring
+'terms of use': 'algemene voorwaarden'
 'try again': 'probeer opnieuw'
 your.email@example.org: jouw.naam@voorbeeld.nl
 '{count, plural, one {Owner} other {Owners}}': '{count, plural, one {Eigenaar} other {Eigenaren}}'

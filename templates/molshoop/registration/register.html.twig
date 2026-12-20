@@ -14,4 +14,13 @@
     <a href="{{ path('tvdt_login_login') }}" class="btn btn-link">{{ 'Already have an account? Log in'|trans }}</a>
 
     {{ form_end(registrationForm) }}
+
+    {% if official_instance %}
+        <p class="mt-4 text-body-secondary small">
+            {{ 'By creating an account you agree to the {terms} and the {privacy}.'|trans({
+                terms: '<a href="' ~ path('tvdt_terms') ~ '">' ~ 'terms of use'|trans|e ~ '</a>',
+                privacy: '<a href="' ~ path('tvdt_privacy') ~ '">' ~ 'privacy statement'|trans|e ~ '</a>',
+            })|raw }}
+        </p>
+    {% endif %}
 {% endblock %}

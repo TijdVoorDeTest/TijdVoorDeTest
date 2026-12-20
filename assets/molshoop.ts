@@ -5,6 +5,20 @@ import * as Sentry from '@sentry/browser';
 import { initSentry } from './sentry.ts';
 import { trans } from './translator.ts';
 
+// The email is not part of the Sentry user (only the id is), so the form's own prefill stays empty.
+// Fill the field here instead, the user can still clear it before sending.
+function prefillFeedbackEmail(): void {
+    const email =
+        document.querySelector<HTMLMetaElement>('meta[name="user-email"]')
+            ?.content ?? '';
+    const input = document
+        .getElementById('sentry-feedback')
+        ?.shadowRoot?.querySelector<HTMLInputElement>('input[name="email"]');
+    if (email && input && !input.value) {
+        input.value = email;
+    }
+}
+
 const feedbackIntegration = Sentry.feedbackIntegration({
     showName: false,
     showEmail: true,
@@ -26,6 +40,7 @@ const feedbackIntegration = Sentry.feedbackIntegration({
     messagePlaceholder: trans("What's the bug? What did you expect?"),
     isRequiredLabel: trans('(required)'),
     successMessageText: trans('Thank you for your report!'),
+    onFormOpen: prefillFeedbackEmail,
 });
 
 initSentry([feedbackIntegration]);

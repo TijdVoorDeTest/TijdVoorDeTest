@@ -8,8 +8,8 @@ export function initSentry(integrations: Integrations = []): void {
     const dsn =
         document.querySelector<HTMLMetaElement>('meta[name="sentry-dsn"]')
             ?.content ?? '';
-    const userEmail =
-        document.querySelector<HTMLMetaElement>('meta[name="user-email"]')
+    const userId =
+        document.querySelector<HTMLMetaElement>('meta[name="user-id"]')
             ?.content ?? '';
 
     // When no real DSN is configured, route to the local Spotlight sidecar so
@@ -27,7 +27,8 @@ export function initSentry(integrations: Integrations = []): void {
         ignoreErrors: ['NetworkError when attempting to fetch resource.'],
     });
 
-    if (userEmail) {
-        Sentry.setUser({ email: userEmail });
+    // Only the id, never the email address. The feedback form prefills the email itself, see molshoop.ts.
+    if (userId) {
+        Sentry.setUser({ id: userId });
     }
 }
