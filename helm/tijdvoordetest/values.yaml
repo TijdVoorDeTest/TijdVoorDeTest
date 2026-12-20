@@ -31,6 +31,8 @@ app:
   defaultUri: ""
   # Required: From address for emails.
   mailerSender: ""
+  # Only for the official hosted instance: shows its terms of use and privacy statement, which name its operator.
+  officialInstance: false
   sentryEnvironment: production
   extraEnv: {}
 

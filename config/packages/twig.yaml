@@ -2,6 +2,7 @@ twig:
     file_name_pattern: '*.twig'
     form_themes: [ 'bootstrap_5_layout.html.twig' ]
     globals:
+        official_instance: '%env(bool:OFFICIAL_INSTANCE)%'
         sentry_dsn: '%env(SENTRY_DSN)%'
         enabled_locales: '%kernel.enabled_locales%'
 

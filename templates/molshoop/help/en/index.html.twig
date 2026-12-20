@@ -8,6 +8,7 @@
     <li>Let candidates <strong>participate</strong> (own device or shared laptop)</li>
     <li>View <strong>results</strong> and start the elimination</li>
 </ol>
+{% if official_instance %}
 <h6>Terms of use</h6>
 <p>Tijd voor de test is free for anyone to use. The source code is available on <a href="https://github.com/TijdVoorDeTest/TijdVoorDeTest" target="_blank" rel="noopener">GitHub</a> under the AGPLv3 license.</p>
 <ul>
@@ -17,3 +18,4 @@
 </ul>
 <p>Enjoyed it and want to say thanks? You can <a href="https://github.com/sponsors/MarijnDoeve" target="_blank" rel="noopener">sponsor MarijnDoeve via GitHub</a>.</p>
 <p><a href="{{ path('tvdt_privacy') }}">Privacy statement</a></p>
+{% endif %}
