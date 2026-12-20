@@ -10,8 +10,9 @@ use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
+/** The terms and privacy statement name the operator of the official instance, so other installs have none. */
 #[AsController]
-final class PrivacyController extends AbstractController
+final class LegalController extends AbstractController
 {
     public function __construct(
         #[Autowire(env: 'bool:OFFICIAL_INSTANCE')]
@@ -19,13 +20,23 @@ final class PrivacyController extends AbstractController
     ) {}
 
     #[Route('/privacy', name: 'tvdt_privacy', methods: ['GET'])]
-    public function __invoke(): Response
+    public function privacy(): Response
     {
-        // The statement names the operator of the official instance, so other installs have none.
+        return $this->page('privacy/index.html.twig');
+    }
+
+    #[Route('/terms', name: 'tvdt_terms', methods: ['GET'])]
+    public function terms(): Response
+    {
+        return $this->page('terms/index.html.twig');
+    }
+
+    private function page(string $template): Response
+    {
         if (!$this->officialInstance) {
             throw new NotFoundHttpException();
         }
 
-        return $this->render('privacy/index.html.twig');
+        return $this->render($template);
     }
 }

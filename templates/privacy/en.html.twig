@@ -1,38 +1,48 @@
 <h1 class="fs-3">Privacy statement</h1>
 <p>Tijd voor de test is a hobby project by Marijn Doeve. This page explains which data the service processes, why, and what you can do with it.</p>
+<p class="text-body-secondary">Last changed: 20 December 2026. I will post changes on this page.</p>
 
 <h2 class="fs-5 mt-4">Who is responsible</h2>
-<p>I, Marijn Doeve, am responsible for your account data. The administrator of a season is responsible for the candidate data they enter, I only store it on their behalf. You can ask questions by emailing <a href="mailto:info@tijdvoordetest.nl">info@tijdvoordetest.nl</a> or through an <a href="https://github.com/TijdVoorDeTest/TijdVoorDeTest/issues" target="_blank" rel="noopener">issue on GitHub</a>.</p>
+<p>I, Marijn Doeve, am responsible for your account data. The administrator of a season is responsible for the candidate data in that season, I only store it on their behalf. You can send questions or requests to <a href="mailto:info@tijdvoordetest.nl">info@tijdvoordetest.nl</a>.</p>
 
 <h2 class="fs-5 mt-4">Which data</h2>
 <ul>
-    <li><strong>Account:</strong> email address, a hashed form of your password, your language preference, when the account was created and your last activity.</li>
-    <li><strong>Seasons and tests:</strong> everything you enter yourself, such as seasons, questions and answers.</li>
+    <li><strong>Account:</strong> email address, a hashed form of your password, your language preference, when the account was created and your last activity. Without an email address and password I cannot create an account for you.</li>
+    <li><strong>Seasons and tests:</strong> everything you enter yourself, such as seasons, questions and answers. For questions in the question bank I also keep the change history, with your email address as the person who changed them.</li>
     <li><strong>Candidates:</strong> each candidate's name, their given answers, how long a test took and any corrections. Candidates do not create an account, they take part with the season code and their name.</li>
-    <li><strong>Error reports:</strong> when something goes wrong, an error report may be sent to Sentry with technical details such as the page, the browser and the time. Tokens in addresses are removed. Cookies and passwords are not sent. When you are logged in, your user ID is also sent along from the browser. Your email address is only sent along when you submit feedback yourself, and you can leave it out.</li>
+    <li><strong>Error reports:</strong> when something goes wrong, an error report may be sent to Sentry with technical details such as the page, the browser and the time. Cookies and passwords are not sent. When you are logged in, your user ID is also sent along from the browser. Your email address is only sent along when you submit feedback yourself, and you can leave it out.</li>
+    <li><strong>IP address:</strong> to limit abuse the service keeps track of how often an IP address performs certain actions, such as logging in, registering and entering season codes. That is kept for at most an hour. Your IP address is also in the web server's access log, together with the page you visited and your browser.</li>
 </ul>
 
 <h2 class="fs-5 mt-4">Why</h2>
-<p>To make the service work (logging in, taking tests, showing results), to send emails you request yourself (confirming your address, forgotten password) and to find and fix errors. I do not use your data for advertising and I do not sell it.</p>
-<p>The legal basis for your account data is performing the service you use. For error reports it is my legitimate interest in keeping the service secure and working. The legal basis for candidate data is determined by the administrator of the season.</p>
+<p>To make the service work (logging in, taking tests, showing results), to send emails you request yourself (confirming your address, forgotten password) and to find and fix errors and abuse. I do not use your data for advertising and I do not sell it.</p>
+<p>The legal basis for your account data is performing the service you use. For error reports, IP addresses and logs it is my legitimate interest in keeping the service secure and working. The legal basis for candidate data is determined by the administrator of the season.</p>
 
 <h2 class="fs-5 mt-4">Cookies</h2>
 <p>I only use functional cookies: a session cookie to keep you logged in, and a one-week "remember me" cookie if you tick that box when logging in. There are no tracking, analytics or advertising cookies.</p>
 
 <h2 class="fs-5 mt-4">Who gets the data</h2>
-<p>I host the service myself. I also work with Brevo to send email and Sentry for error reports. I do not share anything else with third parties, unless the law requires it.</p>
+<p>I host the service myself. I also work with Brevo (France) to send email and with Sentry for error reports. Sentry stores the data in the EU. Because Sentry is a US company, access from the US cannot be ruled out. The safeguards in the data processing agreement with Sentry apply to that. I do not share anything else with third parties, unless the law requires it.</p>
 
 <h2 class="fs-5 mt-4">How long</h2>
-<p>For as long as your account exists. A season you delete is permanently erased after 31 days. If you delete your account, your account and the seasons you are the only owner of are permanently erased right away.</p>
+<ul>
+    <li><strong>Account and seasons:</strong> for as long as your account exists.</li>
+    <li><strong>Deleted season:</strong> can be restored for 31 days and is permanently erased after that.</li>
+    <li><strong>Deleted account:</strong> your account and the seasons you are the only owner of are permanently erased right away. Seasons with more owners remain for the other owners.</li>
+    <li><strong>Backups:</strong> I keep database backups for 14 days. Erased data therefore disappears from them within 14 days.</li>
+    <li><strong>Error reports:</strong> Sentry keeps them for at most 90 days.</li>
+    <li><strong>Web server logs:</strong> 14 days. Backups of those logs remain for another 7 days after that.</li>
+    <li><strong>Email:</strong> Brevo keeps data about sent emails according to its own retention period.</li>
+</ul>
 
 <h2 class="fs-5 mt-4">Your rights</h2>
 <p>Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability and objection. Most of it you can do yourself in <a href="{{ path('tvdt_molshoop_settings') }}">Settings</a>:</p>
 <ul>
     <li><strong>Access and portability:</strong> download all your data as a zip file.</li>
     <li><strong>Rectification:</strong> change your email address and password, and edit your seasons and candidates yourself.</li>
-    <li><strong>Erasure:</strong> delete your account with your password. Your data is erased right away.</li>
+    <li><strong>Erasure:</strong> delete your account with your password.</li>
 </ul>
 <p>For other requests, such as restriction or objection, email <a href="mailto:info@tijdvoordetest.nl">info@tijdvoordetest.nl</a>. I reply within a month. You can also file a complaint with your national data protection authority.</p>
 
-<h2 class="fs-5 mt-4">Candidates</h2>
-<p>If you are a candidate and want your data removed, contact the administrator of the season you take part in, since they decide what happens to that data. If that does not work, email <a href="mailto:info@tijdvoordetest.nl">info@tijdvoordetest.nl</a>.</p>
+<h2 class="fs-5 mt-4">Are you a candidate?</h2>
+<p>The administrator of the season you take part in is responsible for your data. If you want access or erasure, ask that administrator. If that does not work, email <a href="mailto:info@tijdvoordetest.nl">info@tijdvoordetest.nl</a>.</p>

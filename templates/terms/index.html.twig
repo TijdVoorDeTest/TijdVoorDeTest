@@ -1,0 +1,12 @@
+{% extends 'molshoop/base.html.twig' %}
+
+{% block page_title %}{{ 'Terms of use'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="mt-3">
+        {{ include([
+            'terms/' ~ app.request.locale ~ '.html.twig',
+            'terms/nl.html.twig',
+        ]) }}
+    </div>
+{% endblock %}

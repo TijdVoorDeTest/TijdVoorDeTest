@@ -12,5 +12,8 @@
         </div>
         {{ form_errors(field) }}
         {{ form_end(form) }}
+        {% if official_instance and season is defined %}
+            <p class="mt-4 small"><a href="{{ path('tvdt_privacy') }}">{{ 'Privacy statement'|trans }}</a></p>
+        {% endif %}
     </div>
 {% endblock body %}

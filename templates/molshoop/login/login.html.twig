@@ -36,6 +36,9 @@
            class="btn btn-link" data-forgot-password-target="link">{{ 'Forgot your password?'|trans }}</a>
     </form>
     {% if official_instance %}
-    <p class="mt-4"><a href="{{ path('tvdt_privacy') }}">{{ 'Privacy statement'|trans }}</a></p>
+    <p class="mt-4">
+        <a href="{{ path('tvdt_terms') }}">{{ 'Terms of use'|trans }}</a> ·
+        <a href="{{ path('tvdt_privacy') }}">{{ 'Privacy statement'|trans }}</a>
+    </p>
     {% endif %}
 {% endblock %}
