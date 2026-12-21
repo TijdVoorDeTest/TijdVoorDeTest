@@ -54,11 +54,11 @@
         "symfonycasts/verify-email-bundle": "^1.19.0",
         "thecodingmachine/safe": "^3.5.0",
         "twig/cssinliner-extra": "^3.26.0",
-        "twig/extra-bundle": "^3.31.0",
+        "twig/extra-bundle": "^3.32.0",
         "twig/inky-extra": "^3.26.0",
-        "twig/intl-extra": "^3.31.0",
+        "twig/intl-extra": "^3.32.0",
         "twig/markdown-extra": "^3.31.1",
-        "twig/twig": "^3.27.1"
+        "twig/twig": "^3.32.1"
     },
     "require-dev": {
         "brianium/paratest": "^7.31",
