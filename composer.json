@@ -50,7 +50,7 @@
         "symfony/validator": "8.2.*",
         "symfony/yaml": "8.2.*",
         "symfonycasts/reset-password-bundle": "^1.25",
-        "symfonycasts/sass-bundle": "^0.10",
+        "symfonycasts/sass-bundle": "^0.11",
         "symfonycasts/verify-email-bundle": "^1.19.0",
         "thecodingmachine/safe": "^3.5.0",
         "twig/cssinliner-extra": "^3.26.0",
