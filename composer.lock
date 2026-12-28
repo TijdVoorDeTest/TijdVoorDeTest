@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1cda4ff00ea9d43592f0fe054d20263c",
+    "content-hash": "0155176dbd59a8f6e7a5dcd1e048be7a",
     "packages": [
         {
             "name": "composer/pcre",
@@ -9457,16 +9457,16 @@
         },
         {
             "name": "symfonycasts/sass-bundle",
-            "version": "v0.10.0",
+            "version": "v0.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SymfonyCasts/sass-bundle.git",
-                "reference": "eedf6ace11e5323344726d2b6e0ba1635cf12bb5"
+                "reference": "42e0bdeaea273881ba1b8f083fcc773b1c2d4c9c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SymfonyCasts/sass-bundle/zipball/eedf6ace11e5323344726d2b6e0ba1635cf12bb5",
-                "reference": "eedf6ace11e5323344726d2b6e0ba1635cf12bb5",
+                "url": "https://api.github.com/repos/SymfonyCasts/sass-bundle/zipball/42e0bdeaea273881ba1b8f083fcc773b1c2d4c9c",
+                "reference": "42e0bdeaea273881ba1b8f083fcc773b1c2d4c9c",
                 "shasum": ""
             },
             "require": {
@@ -9507,9 +9507,16 @@
             ],
             "support": {
                 "issues": "https://github.com/SymfonyCasts/sass-bundle/issues",
-                "source": "https://github.com/SymfonyCasts/sass-bundle/tree/v0.10.0"
+                "source": "https://github.com/SymfonyCasts/sass-bundle/tree/v0.11.0"
             },
-            "time": "2026-04-09T11:29:28+00:00"
+            "funding": [
+                {
+                    "url": "https://symfonycasts.com",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-12-23T11:24:26+00:00",
+            "published-time": "2026-12-23T11:29:14+00:00"
         },
         {
             "name": "symfonycasts/verify-email-bundle",
