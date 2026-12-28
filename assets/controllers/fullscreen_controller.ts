@@ -8,6 +8,8 @@ export default class extends Controller {
     declare readonly buttonTarget: HTMLElement;
 
     connect(): void {
+        // iPhone Safari has no Fullscreen API for elements, so offer no button.
+        this.buttonTarget.hidden = !document.documentElement.requestFullscreen;
         document.addEventListener('fullscreenchange', this.onFullscreenChange);
         this.syncState();
 

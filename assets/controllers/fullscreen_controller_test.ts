@@ -87,3 +87,10 @@ Deno.test('onFullscreenChange persists the fullscreen state and syncs classes', 
     assertEquals(sessionStore.get('tvdt-fullscreen'), '0');
     assertEquals(classList.contains('is-fullscreen'), false);
 });
+
+// iPhone Safari has no Element.requestFullscreen at all.
+Deno.test('connect hides the button when the Fullscreen API is unsupported', () => {
+    const controller = makeController();
+    controller.connect();
+    assertEquals(controller.buttonTarget.hidden, true);
+});
