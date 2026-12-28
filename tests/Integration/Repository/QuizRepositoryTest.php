@@ -273,7 +273,10 @@ final class QuizRepositoryTest extends DatabaseTestCase
         $this->assertInstanceOf(PersistentCollection::class, $fetched->questions);
         $this->assertTrue($fetched->questions->isInitialized());
 
-        $fetchedAnswer = $fetched->questions->first()->answers->first();
+        $fetchedQuestion = $fetched->questions->first();
+        $this->assertInstanceOf(Question::class, $fetchedQuestion);
+        $fetchedAnswer = $fetchedQuestion->answers->first();
+        $this->assertInstanceOf(Answer::class, $fetchedAnswer);
         $this->assertInstanceOf(PersistentCollection::class, $fetchedAnswer->candidates);
         $this->assertTrue($fetchedAnswer->candidates->isInitialized());
         $this->assertTrue($fetchedAnswer->candidates->exists(
@@ -283,7 +286,9 @@ final class QuizRepositoryTest extends DatabaseTestCase
         $this->assertInstanceOf(PersistentCollection::class, $fetched->candidateData);
         $this->assertTrue($fetched->candidateData->isInitialized());
         $this->assertCount(1, $fetched->candidateData);
-        $this->assertSame($candidateId, $fetched->candidateData->first()->candidate->id->toString());
+        $fetchedQuizCandidate = $fetched->candidateData->first();
+        $this->assertInstanceOf(QuizCandidate::class, $fetchedQuizCandidate);
+        $this->assertSame($candidateId, $fetchedQuizCandidate->candidate->id->toString());
     }
 
     public function testCandidatesWithSameScoreAreSortedCorrectlyByTime(): void
