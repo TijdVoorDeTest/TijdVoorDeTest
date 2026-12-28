@@ -7,6 +7,8 @@
   semanticCommits: "enabled",
   semanticCommitType: "build",
   semanticCommitScope: "deps",
+  // Weekly PR that refreshes the lock files, including indirect dependencies.
+  lockFileMaintenance: { enabled: true },
   packageRules: [
     {
       // Dev dependencies in one PR. Later rules override groupName, so the
