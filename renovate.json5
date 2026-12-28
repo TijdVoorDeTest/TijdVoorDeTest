@@ -18,8 +18,9 @@
     },
     {
       // A new Rector minor often adds rules that fail CI, so keep it out of
-      // the dev group and out of auto-merge.
-      matchPackageNames: ["rector/{/,}**"],
+      // the dev group and out of auto-merge. PHPStan goes with it, because a
+      // new Rector can require a newer PHPStan and then can't update alone.
+      matchPackageNames: ["rector/{/,}**", "phpstan/phpstan"],
       groupName: "rector",
       automerge: false
     },
