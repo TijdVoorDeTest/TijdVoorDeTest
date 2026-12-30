@@ -7,6 +7,8 @@
 {% block importmap %}{{ importmap('molshoop', {nonce: csp_nonce()}) }}{% endblock %}
 {% block head_extra %}
     <meta name="sentry-dsn" content="{{ sentry_dsn }}">
+    <meta name="sentry-release" content="{{ sentry_release }}">
+    <meta name="sentry-environment" content="{{ sentry_environment }}">
     <meta name="user-email" content="{{ app.user ? app.user.userIdentifier : '' }}">
     <meta name="user-id" content="{{ app.user ? app.user.id : '' }}">
 {% endblock %}

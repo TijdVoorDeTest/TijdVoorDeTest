@@ -4,6 +4,8 @@ twig:
     globals:
         official_instance: '%env(bool:OFFICIAL_INSTANCE)%'
         sentry_dsn: '%env(SENTRY_DSN)%'
+        sentry_release: '%env(default::SENTRY_RELEASE)%'
+        sentry_environment: '%env(default::SENTRY_ENVIRONMENT)%'
         enabled_locales: '%kernel.enabled_locales%'
 
 when@test:
