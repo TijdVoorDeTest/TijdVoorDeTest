@@ -204,7 +204,7 @@ class SeasonRepository extends ServiceEntityRepository
      */
     private function lockAndRefresh(EntityManagerInterface $em, Season $season): bool
     {
-        return null !== $em->createQuery('select s from Tvdt\Entity\Season s where s.id = :id')
+        return null !== $em->createQuery('select s from '.Season::class.' s where s.id = :id')
             ->setParameter('id', $season->id, UuidType::NAME)
             ->setLockMode(LockMode::PESSIMISTIC_WRITE)
             ->setHint(Query::HINT_REFRESH, true)

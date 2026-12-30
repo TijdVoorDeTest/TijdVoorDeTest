@@ -11772,6 +11772,76 @@
                                 "$ref": "#/$defs/types/boolean",
                                 "description": " Don't print compiler warnings from dependencies."
                             },
+                            "verbose": {
+                                "$ref": "#/$defs/types/boolean",
+                                "description": "Print all deprecation warnings even when they're repetitive."
+                            },
+                            "fatal_deprecation": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/array_null_or_true",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/object_null_or_true",
+                                        "additionalProperties": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "type": [
+                                            "string"
+                                        ]
+                                    }
+                                ],
+                                "description": "Deprecations to treat as errors. You may also pass a Sass version to include any behavior deprecated in or before it."
+                            },
+                            "future_deprecation": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/array_null_or_true",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/object_null_or_true",
+                                        "additionalProperties": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "type": [
+                                            "string"
+                                        ]
+                                    }
+                                ],
+                                "description": "Opt in to a deprecation early."
+                            },
+                            "silence_deprecation": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/array_null_or_true",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/object_null_or_true",
+                                        "additionalProperties": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "type": [
+                                            "string"
+                                        ]
+                                    }
+                                ],
+                                "description": "Deprecations to ignore. Requires the Sass binary to be at least 1.74.0."
+                            },
                             "stop_on_error": {
                                 "$ref": "#/$defs/types/boolean",
                                 "description": "Don't compile more files once an error is encountered."
@@ -11786,7 +11856,10 @@
                             "style": "expanded",
                             "source_map": true,
                             "embed_source_map": "%kernel.debug%",
-                            "load_path": []
+                            "load_path": [],
+                            "fatal_deprecation": [],
+                            "future_deprecation": [],
+                            "silence_deprecation": []
                         }
                     },
                     "embed_sourcemap": {
