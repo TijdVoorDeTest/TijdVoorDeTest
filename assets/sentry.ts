@@ -21,6 +21,8 @@ export function initSentry(integrations: Integrations = []): void {
 
     Sentry.init({
         dsn: effectiveDsn,
+        // Sentry 11 collects more by default, this keeps it close to v10.
+        dataCollection: { userInfo: false, cookies: false, httpBodies: [] },
         // Same values as the PHP SDK reads from its env. Without them the browser
         // reports no release, and "production" on acceptance too.
         release: meta('sentry-release') || undefined,
