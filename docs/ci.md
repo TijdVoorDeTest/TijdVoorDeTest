@@ -101,6 +101,10 @@ the PHP minor as a compatibility suffix: Renovate bumps the FrankenPHP version a
 releases), but never the PHP minor. That is a manual change, together with `composer.json`. Dev dependencies auto-merge
 once CI is green.
 
+The browser gets its packages from `importmap.php`, which Renovate updates with a custom manager. `deno.json` only serves
+type checks and tests. Dependencies of those packages (such as `web-vitals`) are not updated on their own: if a Sentry
+update needs newer ones, run `bin/console importmap:update` on its branch.
+
 Renovate is self-hosted in `.github/workflows/renovate.yml`, every three hours or started by hand. The hosted Mend app
 cannot run Composer plugins, and Symfony Flex is what holds the `symfony/*` packages (constraint `*`) on the minor in
 `extra.symfony.require`.
