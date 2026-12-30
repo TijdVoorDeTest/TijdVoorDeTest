@@ -209,6 +209,13 @@ jobs:
             *.cache-from=type=gha,scope=${{github.ref}}-devbuild
             *.cache-from=type=registry,ref=${{ env.CACHE_REF }}
       - name: Start services
+        # Every later step uses `exec`, so no fixed host port is needed. 0 picks a free one,
+        # because runners sometimes have 443 taken already ("address already in use").
+        env:
+          HTTP_PORT: "0"
+          HTTPS_PORT: "0"
+          HTTP3_PORT: "0"
+          POSTGRES_PORT: "0"
         run: docker compose up php database --wait --wait-timeout 180 --no-build
       - name: Build SCSS
         run: docker compose exec -T php bin/console sass:build
