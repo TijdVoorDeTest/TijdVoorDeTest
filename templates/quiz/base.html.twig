@@ -2,6 +2,8 @@
 {% block head_extra %}
     <meta name="turbo-refresh-method" content="replace">
     <meta name="sentry-dsn" content="{{ sentry_dsn }}">
+    <meta name="sentry-release" content="{{ sentry_release }}">
+    <meta name="sentry-environment" content="{{ sentry_environment }}">
 {% endblock %}
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/dist/css/bootstrap.min.css') }}">

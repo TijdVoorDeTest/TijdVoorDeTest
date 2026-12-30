@@ -4,13 +4,14 @@ type Integrations = NonNullable<
     Parameters<typeof Sentry.init>[0]
 >['integrations'];
 
+function meta(name: string): string {
+    return document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)
+        ?.content ?? '';
+}
+
 export function initSentry(integrations: Integrations = []): void {
-    const dsn =
-        document.querySelector<HTMLMetaElement>('meta[name="sentry-dsn"]')
-            ?.content ?? '';
-    const userId =
-        document.querySelector<HTMLMetaElement>('meta[name="user-id"]')
-            ?.content ?? '';
+    const dsn = meta('sentry-dsn');
+    const userId = meta('user-id');
 
     // When no real DSN is configured, route to the local Spotlight sidecar so
     // nothing reaches Sentry. A syntactically valid DSN is still required for the
@@ -20,6 +21,10 @@ export function initSentry(integrations: Integrations = []): void {
 
     Sentry.init({
         dsn: effectiveDsn,
+        // Same values as the PHP SDK reads from its env. Without them the browser
+        // reports no release, and "production" on acceptance too.
+        release: meta('sentry-release') || undefined,
+        environment: meta('sentry-environment') || undefined,
         tunnel: useSpotlight ? 'http://localhost:8969/stream' : undefined,
         integrations,
         // Turbo aborts in-flight fetch() visits on navigation; Firefox reports
