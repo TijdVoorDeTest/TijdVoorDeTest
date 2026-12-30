@@ -100,3 +100,11 @@ carries two versions, `<frankenphp>-php<php minor>`, e.g. `1.14.2-php8.5`. The `
 the PHP minor as a compatibility suffix: Renovate bumps the FrankenPHP version and the digest (which brings PHP patch
 releases), but never the PHP minor. That is a manual change, together with `composer.json`. Dev dependencies auto-merge
 once CI is green.
+
+Renovate is self-hosted in `.github/workflows/renovate.yml`, every three hours or started by hand. The hosted Mend app
+cannot run Composer plugins, and Symfony Flex is what holds the `symfony/*` packages (constraint `*`) on the minor in
+`extra.symfony.require`.
+
+It needs a GitHub App installed on this repository, with the client ID in the variable `RENOVATE_CLIENT_ID` and a private
+key in the secret `RENOVATE_PRIVATE_KEY`. Repository permissions: Administration and Dependabot alerts (read), Checks,
+Commit statuses, Contents, Issues, Pull requests and Workflows (read and write). Organization permissions: Members (read).
