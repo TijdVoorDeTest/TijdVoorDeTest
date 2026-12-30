@@ -9,7 +9,34 @@
   semanticCommitScope: "deps",
   // Weekly PR that refreshes the lock files, including indirect dependencies.
   lockFileMaintenance: { enabled: true },
+  customManagers: [
+    {
+      // The packages the browser gets. deno.json only serves type checks and tests.
+      customType: "regex",
+      managerFilePatterns: ["/^importmap\\.php$/"],
+      matchStrings: ["'(?<depName>(?:@[^/']+/)?[^/']+)[^']*' => \\['version' => '(?<currentValue>[^']+)'"],
+      datasourceTemplate: "npm",
+    },
+  ],
   packageRules: [
+    {
+      // Raise deno.json itself, a lock-only update leaves deno.lock unchanged.
+      // It then shares a PR with the same package in importmap.php.
+      matchManagers: ["deno"],
+      rangeStrategy: "bump",
+    },
+    {
+      // Dependencies of other import map packages, which pin their versions.
+      // `bin/console importmap:update` moves them.
+      matchManagers: ["custom.regex"],
+      matchPackageNames: ["@formatjs/{/,}**", "@sentry/conventions", "tslib", "web-vitals"],
+      enabled: false,
+    },
+    {
+      // symfony/ux-translator requires ^10.
+      matchPackageNames: ["intl-messageformat"],
+      allowedVersions: "^10",
+    },
     {
       // Dev dependencies in one PR. Later rules override groupName, so the
       // Rector, Symfony and Twig rules below take their packages out of it.
