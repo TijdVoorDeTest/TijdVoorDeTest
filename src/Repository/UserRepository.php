@@ -8,6 +8,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
+use Tvdt\Entity\ResetPasswordRequest;
 use Tvdt\Entity\User;
 use Tvdt\Helpers\SoftDeleteableFilter;
 
@@ -35,7 +36,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     public function invalidateResetPasswordRequests(User $user): void
     {
         $this->getEntityManager()
-            ->createQuery('delete from Tvdt\Entity\ResetPasswordRequest r where r.user = :user')
+            ->createQuery('delete from '.ResetPasswordRequest::class.' r where r.user = :user')
             ->setParameter('user', $user)
             ->execute();
     }
